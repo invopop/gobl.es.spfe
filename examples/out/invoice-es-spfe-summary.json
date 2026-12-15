@@ -1,0 +1,146 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "a482070d39b46e3881aca4db7556ba165d528d02d989094a4c515db0180335cf"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0007-7000-8000-000000000007",
+		"type": "standard",
+		"series": "REC2026",
+		"code": "0001",
+		"issue_date": "2026-11-30",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"point": "issue",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "20",
+				"item": {
+					"name": "Entregas del mes de noviembre",
+					"price": "40.00",
+					"unit": "one"
+				},
+				"sum": "800.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"rate": "general",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "800.00"
+			}
+		],
+		"ordering": {
+			"period": {
+				"start": "2026-11-01",
+				"end": "2026-11-30"
+			},
+			"issuer": {
+				"name": "Gestoría Tercero S.L.",
+				"tax_id": {
+					"country": "ES",
+					"code": "B12345674"
+				}
+			}
+		},
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			}
+		},
+		"totals": {
+			"sum": "800.00",
+			"total": "800.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "800.00",
+								"percent": "21.0%",
+								"amount": "168.00"
+							}
+						],
+						"amount": "168.00"
+					}
+				],
+				"sum": "168.00"
+			},
+			"tax": "168.00",
+			"total_with_tax": "968.00",
+			"payable": "968.00"
+		}
+	}
+}

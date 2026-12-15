@@ -1,0 +1,55 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0008-7000-8000-000000000008"
+currency: "USD"
+exchange_rates:
+  - from: "USD"
+    to: "EUR"
+    amount: "0.92"
+issue_date: "2026-11-15"
+series: "EXP2026"
+code: "0001"
+
+tax:
+  notes:
+    - cat: "VAT"
+      key: "export"
+      text: "Exenta por aplicación del artículo 21 de la Ley 37/1992 del IVA"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "N1234567D"
+  name: "Example US Buyer Inc."
+  addresses:
+    - street: "350 Fifth Avenue"
+      locality: "New York"
+      code: "10118"
+      country: "US"
+
+lines:
+  - quantity: 5
+    item:
+      name: "Industrial Equipment"
+      price: "1000.00"
+    taxes:
+      - cat: "VAT"
+        key: "export"
+
+payment:
+  terms:
+    notes: "Net 30 days"

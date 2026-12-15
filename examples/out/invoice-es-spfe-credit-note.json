@@ -1,0 +1,136 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "0aae72e2ef58a33478c0a74518aa5b85e4e987d5ad2afd6932e52b61c2fbb4d8"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0002-7000-8000-000000000002",
+		"type": "credit-note",
+		"series": "R2026",
+		"code": "0001",
+		"issue_date": "2026-11-20",
+		"currency": "EUR",
+		"preceding": [
+			{
+				"issue_date": "2026-11-15",
+				"series": "F2026",
+				"code": "0001"
+			}
+		],
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"es-spfe-correction-mode": "I",
+				"es-spfe-correction-type": "R1",
+				"untdid-document-type": "384"
+			}
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "2",
+				"item": {
+					"name": "Servicios de consultoría",
+					"price": "100.00",
+					"unit": "h"
+				},
+				"sum": "200.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"rate": "general",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "200.00"
+			}
+		],
+		"totals": {
+			"sum": "200.00",
+			"total": "200.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "200.00",
+								"percent": "21.0%",
+								"amount": "42.00"
+							}
+						],
+						"amount": "42.00"
+					}
+				],
+				"sum": "42.00"
+			},
+			"tax": "42.00",
+			"total_with_tax": "242.00",
+			"payable": "242.00"
+		}
+	}
+}

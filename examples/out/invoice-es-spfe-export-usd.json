@@ -1,0 +1,145 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "df197b516aee719ed917d60f9b98dddafd875613ed847dd0e48b8ad68dea34f7"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0008-7000-8000-000000000008",
+		"type": "standard",
+		"series": "EXP2026",
+		"code": "0001",
+		"issue_date": "2026-11-15",
+		"currency": "USD",
+		"exchange_rates": [
+			{
+				"from": "USD",
+				"to": "EUR",
+				"amount": "0.92"
+			}
+		],
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			},
+			"notes": [
+				{
+					"cat": "VAT",
+					"key": "export",
+					"text": "Exenta por aplicación del artículo 21 de la Ley 37/1992 del IVA",
+					"ext": {
+						"untdid-tax-category": "G"
+					}
+				}
+			]
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Example US Buyer Inc.",
+			"tax_id": {
+				"country": "ES",
+				"code": "N1234567D"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "N1234567D"
+				}
+			],
+			"addresses": [
+				{
+					"street": "350 Fifth Avenue",
+					"locality": "New York",
+					"code": "10118",
+					"country": "US"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "5",
+				"item": {
+					"name": "Industrial Equipment",
+					"price": "1000.00",
+					"unit": "one"
+				},
+				"sum": "5000.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "export",
+						"ext": {
+							"es-spfe-regime": "02",
+							"untdid-tax-category": "G"
+						}
+					}
+				],
+				"total": "5000.00"
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Net 30 days"
+			}
+		},
+		"totals": {
+			"sum": "5000.00",
+			"total": "5000.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "export",
+								"ext": {
+									"es-spfe-regime": "02",
+									"untdid-tax-category": "G"
+								},
+								"base": "5000.00",
+								"amount": "0.00"
+							}
+						],
+						"amount": "0.00"
+					}
+				],
+				"sum": "0.00"
+			},
+			"tax": "0.00",
+			"total_with_tax": "5000.00",
+			"payable": "5000.00"
+		}
+	}
+}

@@ -1,0 +1,50 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0025-7000-8000-000000000025"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "F2026"
+code: "0025"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+  identities:
+    - key: "es-invoicing-authorization"
+      code: "RGE2026000012345"
+      description: "Procedimiento de rectificación autorizado, artículo 15 del Real Decreto 1619/2012"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 20
+    item:
+      name: "Caja de papel reciclado"
+      price: "18.50"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"

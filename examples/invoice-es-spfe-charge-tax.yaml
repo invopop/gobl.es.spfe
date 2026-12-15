@@ -1,0 +1,62 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0013-7000-8000-000000000013"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "F2026"
+code: "0003"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 1000
+    item:
+      name: "Gasóleo de automoción (litros)"
+      price: "1.20"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+charges:
+  - reason: "Impuesto especial sobre hidrocarburos"
+    percent: "10%"
+    ext:
+      es-spfe-charge-tax: "IEH"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+  - reason: "Tasa municipal"
+    amount: "15.00"
+    ext:
+      es-spfe-charge-tax: "IMPTAS"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"
