@@ -1,0 +1,60 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-000b-7000-8000-00000000000b"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "F2026"
+code: "0002"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 5
+    item:
+      name: "Equipamiento informático"
+      price: "200.00"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+discounts:
+  - reason: "Descuento comercial por fidelidad"
+    percent: "5%"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+charges:
+  - reason: "Gastos de transporte y seguro"
+    amount: "30.00"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"

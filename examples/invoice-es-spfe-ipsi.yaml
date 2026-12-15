@@ -1,0 +1,47 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-000f-7000-8000-00000000000f"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "IPSI2026"
+code: "0001"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Servicios Ceuta S.L."
+  addresses:
+    - street: "Calle Real, 20"
+      locality: "Ceuta"
+      code: "51001"
+      region: "Ceuta"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ceuta S.A."
+  addresses:
+    - street: "Paseo del Revellín, 12"
+      locality: "Ceuta"
+      code: "51001"
+      region: "Ceuta"
+      country: "ES"
+
+lines:
+  - quantity: 5
+    item:
+      name: "Servicios de soporte técnico"
+      price: "80.00"
+      unit: "h"
+    taxes:
+      - cat: "IPSI"
+        percent: "4%"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"

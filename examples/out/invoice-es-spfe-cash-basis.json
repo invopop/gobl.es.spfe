@@ -1,0 +1,142 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "a61004dddd5daf10b69d8439a6a7e8f470f63fa622e3cc3b439b59bcd66e8b81"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"$tags": [
+			"cash-basis"
+		],
+		"uuid": "0196f8a0-000c-7000-8000-00000000000c",
+		"type": "standard",
+		"series": "CC2026",
+		"code": "0001",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			},
+			"notes": [
+				{
+					"cat": "VAT",
+					"key": "cash-basis",
+					"text": "Régimen especial del criterio de caja."
+				}
+			]
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "1",
+				"item": {
+					"name": "Servicios de mantenimiento mensual",
+					"price": "500.00",
+					"unit": "one"
+				},
+				"sum": "500.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"rate": "general",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "07",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "500.00"
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			}
+		},
+		"totals": {
+			"sum": "500.00",
+			"total": "500.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "07",
+									"untdid-tax-category": "S"
+								},
+								"base": "500.00",
+								"percent": "21.0%",
+								"amount": "105.00"
+							}
+						],
+						"amount": "105.00"
+					}
+				],
+				"sum": "105.00"
+			},
+			"tax": "105.00",
+			"total_with_tax": "605.00",
+			"payable": "605.00"
+		}
+	}
+}
