@@ -1,0 +1,172 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "a333ac4a556f1f2c7050c0ceac0f273430cffb42e02d2cb5165c3b8d9e700206"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "PRE2026A0000",
+		"issue_date": "2026-12-11",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "EMPRESA DE PRUEBA EMISORA SL",
+			"tax_id": {
+				"country": "ES",
+				"code": "B12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B12345674"
+				}
+			],
+			"people": [
+				{
+					"name": {
+						"given": "EMPRESA DE PRUEBA EMISORA SL"
+					}
+				}
+			],
+			"addresses": [
+				{
+					"street": "C/ aaaa 230",
+					"locality": "ALPEDRETE",
+					"region": "MADRID",
+					"code": "28430",
+					"country": "ES"
+				}
+			],
+			"emails": [
+				{
+					"addr": "emisor@ya.com"
+				}
+			],
+			"telephones": [
+				{
+					"num": "900000000"
+				}
+			],
+			"registration": {
+				"other": "Datos de carácter mercantil o específica/sectoria"
+			}
+		},
+		"customer": {
+			"name": "EMPRESA DE PRUEBA RECEPTORA SL",
+			"tax_id": {
+				"country": "ES",
+				"code": "B87654323"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B87654323"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle aaaa 3",
+					"locality": "BOGARRA",
+					"region": "ALBACETE",
+					"code": "02130",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "44",
+				"item": {
+					"name": "Producto 1",
+					"description": "Producto 1",
+					"price": "2.80",
+					"unit": "item",
+					"ext": {
+						"untdid-unit": "EA"
+					}
+				},
+				"sum": "123.20",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "10.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "123.20"
+			}
+		],
+		"payment": {
+			"terms": {
+				"due_dates": [
+					{
+						"date": "2027-02-09",
+						"amount": "135.52",
+						"percent": "100%"
+					}
+				],
+				"notes": "Transferencia Bancaria"
+			},
+			"instructions": {
+				"key": "credit-transfer",
+				"credit_transfer": [
+					{
+						"iban": "ES9121000418450200051332"
+					}
+				],
+				"ext": {
+					"untdid-payment-means": "30"
+				}
+			}
+		},
+		"totals": {
+			"sum": "123.20",
+			"total": "123.20",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "123.20",
+								"percent": "10.0%",
+								"amount": "12.32"
+							}
+						],
+						"amount": "12.32"
+					}
+				],
+				"sum": "12.32"
+			},
+			"tax": "12.32",
+			"total_with_tax": "135.52",
+			"payable": "135.52"
+		}
+	}
+}

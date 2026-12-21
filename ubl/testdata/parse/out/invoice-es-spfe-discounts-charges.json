@@ -1,0 +1,173 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "ea092ff605be4a455c92436694ec2fa693747e3f64df86e286bb9ca4d4af2f60"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "F2026-0002",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "5",
+				"item": {
+					"name": "Equipamiento informático",
+					"price": "200.00",
+					"unit": "one",
+					"ext": {
+						"untdid-unit": "C62"
+					}
+				},
+				"sum": "1000.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "1000.00"
+			}
+		],
+		"discounts": [
+			{
+				"i": 1,
+				"reason": "Descuento comercial por fidelidad",
+				"base": "1000.00",
+				"percent": "5%",
+				"amount": "50.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				]
+			}
+		],
+		"charges": [
+			{
+				"i": 1,
+				"reason": "Gastos de transporte y seguro",
+				"amount": "30.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				]
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			}
+		},
+		"totals": {
+			"sum": "1000.00",
+			"discount": "50.00",
+			"charge": "30.00",
+			"total": "980.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "980.00",
+								"percent": "21.0%",
+								"amount": "205.80"
+							}
+						],
+						"amount": "205.80"
+					}
+				],
+				"sum": "205.80"
+			},
+			"tax": "205.80",
+			"total_with_tax": "1185.80",
+			"payable": "1185.80"
+		}
+	}
+}

@@ -1,0 +1,142 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "eab48637a932ea261b1f2b5fc7ebd03ccc7b784d4e5aa49bf028647462a76365"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "ALQ2026-0001",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Inmobiliaria Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "1",
+				"item": {
+					"name": "Arrendamiento de local comercial - Noviembre 2026",
+					"attributes": [
+						{
+							"label": "RCAT",
+							"text": "9872023VH5797S0001WX",
+							"ext": {
+								"es-spfe-property": "01"
+							}
+						}
+					],
+					"price": "1500.00",
+					"unit": "one",
+					"ext": {
+						"untdid-unit": "C62"
+					}
+				},
+				"sum": "1500.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "11",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "1500.00"
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Pago el día 15 de cada mes"
+			}
+		},
+		"totals": {
+			"sum": "1500.00",
+			"total": "1500.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "11",
+									"untdid-tax-category": "S"
+								},
+								"base": "1500.00",
+								"percent": "21.0%",
+								"amount": "315.00"
+							}
+						],
+						"amount": "315.00"
+					}
+				],
+				"sum": "315.00"
+			},
+			"tax": "315.00",
+			"total_with_tax": "1815.00",
+			"payable": "1815.00"
+		}
+	}
+}

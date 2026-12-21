@@ -1,0 +1,140 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "008d895ea23ec28d725454893c11d091ba1f9611dc04d929ea3c2675a1dc3bd3"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0011-7000-8000-000000000011",
+		"type": "standard",
+		"series": "F2026",
+		"code": "0011",
+		"issue_date": "2026-11-15",
+		"op_date": "2026-11-10",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "1",
+				"item": {
+					"name": "Suscripción anual de software",
+					"price": "100.00",
+					"unit": "one"
+				},
+				"sum": "100.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"rate": "general",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "100.00"
+			}
+		],
+		"payment": {
+			"advances": [
+				{
+					"date": "2026-11-15",
+					"key": "credit-transfer",
+					"description": "Pago recibido por transferencia",
+					"amount": "121.00"
+				}
+			]
+		},
+		"totals": {
+			"sum": "100.00",
+			"total": "100.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "100.00",
+								"percent": "21.0%",
+								"amount": "21.00"
+							}
+						],
+						"amount": "21.00"
+					}
+				],
+				"sum": "21.00"
+			},
+			"tax": "21.00",
+			"total_with_tax": "121.00",
+			"payable": "121.00",
+			"advance": "121.00",
+			"due": "0.00"
+		}
+	}
+}

@@ -1,0 +1,145 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "b440fc891a43b94018299b455e19ac54b724a298780e0652578e9841e7769ece"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"$tags": [
+			"self-billed"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "credit-note",
+		"code": "AFR2026-0001",
+		"issue_date": "2026-11-20",
+		"currency": "EUR",
+		"preceding": [
+			{
+				"issue_date": "2026-11-15",
+				"code": "AF2026-0001"
+			}
+		],
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"es-spfe-correction-mode": "I",
+				"es-spfe-correction-type": "R1",
+				"untdid-document-type": "471"
+			},
+			"notes": [
+				{
+					"key": "self-billed",
+					"text": "Facturación por el destinatario."
+				}
+			]
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "1",
+				"item": {
+					"name": "Devolución de componentes",
+					"price": "50.00",
+					"unit": "one",
+					"ext": {
+						"untdid-unit": "C62"
+					}
+				},
+				"sum": "50.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "50.00"
+			}
+		],
+		"totals": {
+			"sum": "50.00",
+			"total": "50.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "50.00",
+								"percent": "21.0%",
+								"amount": "10.50"
+							}
+						],
+						"amount": "10.50"
+					}
+				],
+				"sum": "10.50"
+			},
+			"tax": "10.50",
+			"total_with_tax": "60.50",
+			"payable": "60.50"
+		}
+	}
+}
