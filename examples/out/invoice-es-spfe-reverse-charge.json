@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "e4fa02501d446b6cef1cfdab086d842509269f9007034a7acfe4e2fdfcf18a23"
+			"val": "1f244b23ae27d89b050a9bd2a16cdbcda32d2c0b4181d8f79836685570543df6"
 		}
 	},
 	"doc": {
@@ -95,6 +95,7 @@
 						"cat": "VAT",
 						"key": "reverse-charge",
 						"ext": {
+							"cef-vatex": "VATEX-EU-AE",
 							"es-spfe-regime": "01",
 							"untdid-tax-category": "AE"
 						}
@@ -119,6 +120,7 @@
 							{
 								"key": "reverse-charge",
 								"ext": {
+									"cef-vatex": "VATEX-EU-AE",
 									"es-spfe-regime": "01",
 									"untdid-tax-category": "AE"
 								},

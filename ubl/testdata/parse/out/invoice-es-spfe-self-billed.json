@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "d985f502676e542e5c8a507852f83c3516d02b34d2c1389dbf7ecd3005722f5d"
+			"val": "63d0bc83fbd770b6b38f5e2a62d230b633afa1ab612c79953a99aae41d45c633"
 		}
 	},
 	"doc": {
@@ -137,6 +137,14 @@
 			"tax": "52.50",
 			"total_with_tax": "302.50",
 			"payable": "302.50"
-		}
+		},
+		"notes": [
+			{
+				"text": "Facturación por el destinatario.",
+				"ext": {
+					"untdid-text-subject": "REG"
+				}
+			}
+		]
 	}
 }

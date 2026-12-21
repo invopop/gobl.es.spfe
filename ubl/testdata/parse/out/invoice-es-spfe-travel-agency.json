@@ -1,0 +1,143 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "db6f20ddcc8653940f481b560ccaa9523000dbe67fb2662e23eb6f0c8d188a73"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "AV2026-0001",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			},
+			"notes": [
+				{
+					"cat": "VAT",
+					"text": "Régimen especial de las agencias de viajes",
+					"ext": {
+						"cef-vatex": "VATEX-EU-D",
+						"untdid-tax-category": "D"
+					}
+				}
+			]
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "1",
+				"item": {
+					"name": "Viaje combinado a Lisboa (3 noches)",
+					"price": "850.00",
+					"unit": "one",
+					"ext": {
+						"untdid-unit": "C62"
+					}
+				},
+				"sum": "850.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "exempt",
+						"ext": {
+							"cef-vatex": "VATEX-EU-D",
+							"es-spfe-regime": "05",
+							"untdid-tax-category": "D"
+						}
+					}
+				],
+				"total": "850.00"
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			}
+		},
+		"totals": {
+			"sum": "850.00",
+			"total": "850.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "exempt",
+								"ext": {
+									"cef-vatex": "VATEX-EU-D",
+									"es-spfe-regime": "05",
+									"untdid-tax-category": "D"
+								},
+								"base": "850.00",
+								"amount": "0.00"
+							}
+						],
+						"amount": "0.00"
+					}
+				],
+				"sum": "0.00"
+			},
+			"tax": "0.00",
+			"total_with_tax": "850.00",
+			"payable": "850.00"
+		}
+	}
+}

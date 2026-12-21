@@ -155,6 +155,74 @@ func TestExportDates(t *testing.T) {
 	})
 }
 
+func TestNotesAndBuyerReference(t *testing.T) {
+	t.Run("writes annotations and the buyer assigned reference, and reads them back", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Ordering = &bill.Ordering{Code: "PO-1"}
+		inv.Notes = []*org.Note{
+			{Key: org.NoteKeyGeneral, Text: "Nota general"},
+			{Text: "Nota libre"},
+		}
+		doc, got := roundTrip(t, inv)
+		assert.Empty(t, doc.Note)
+		assert.Empty(t, doc.BuyerReference)
+		require.Len(t, doc.BuyerAssignedReference, 1)
+		assert.Equal(t, "PO-1", doc.BuyerAssignedReference[0].BuyerReference)
+		require.Len(t, doc.Annotation, 2)
+		require.NotNil(t, doc.Annotation[0].SubjectCode)
+		assert.Equal(t, "AAI", *doc.Annotation[0].SubjectCode)
+		assert.Equal(t, "Nota general", doc.Annotation[0].AnnotationContent)
+		assert.Nil(t, doc.Annotation[1].SubjectCode)
+
+		assert.Equal(t, cbc.Code("PO-1"), got.Ordering.Code)
+		require.Len(t, got.Notes, 2)
+		assert.Equal(t, "Nota libre", got.Notes[1].Text)
+	})
+
+	t.Run("writes the legal mentions as REG, and does not repeat them after a round trip", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.SetTags(tax.TagSelfBilled)
+		doc, _ := roundTrip(t, inv)
+		require.Len(t, doc.Annotation, 1)
+		assert.Equal(t, "REG", *doc.Annotation[0].SubjectCode)
+		assert.Equal(t, "Facturación por el destinatario.", doc.Annotation[0].AnnotationContent)
+	})
+
+	t.Run("reads cbc:Note and cbc:BuyerReference without UBL 2.5 elements", func(t *testing.T) {
+		doc, _ := exportWithFormat(t, baseInvoice(), spfeubl.Format)
+		doc.Note = []string{"#AAI#Nota antigua"}
+		doc.BuyerReference = "PO-2"
+		_, got := importUBLDoc(t, doc)
+		require.Len(t, got.Notes, 1)
+		assert.Equal(t, "Nota antigua", got.Notes[0].Text)
+		assert.Equal(t, cbc.Code("PO-2"), got.Ordering.Code)
+	})
+}
+
+func TestTaxExchangeRate(t *testing.T) {
+	t.Run("writes the rate to EUR with its date on a non-EUR invoice", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Currency = currency.USD
+		at := cal.MakeDateTime(2026, 6, 14, 0, 0, 0)
+		inv.ExchangeRates = []*currency.ExchangeRate{
+			{From: currency.USD, To: currency.EUR, Amount: num.MakeAmount(92, 2), At: &at},
+		}
+		doc, got := roundTrip(t, inv)
+		require.NotNil(t, doc.TaxExchangeRate)
+		assert.Equal(t, "USD", *doc.TaxExchangeRate.SourceCurrencyCode)
+		assert.Equal(t, "EUR", *doc.TaxExchangeRate.TargetCurrencyCode)
+		assert.Equal(t, "0.92", *doc.TaxExchangeRate.CalculationRate)
+		assert.Equal(t, "2026-06-14", *doc.TaxExchangeRate.Date)
+		require.Len(t, got.ExchangeRates, 1)
+		assert.Equal(t, "0.92", got.ExchangeRates[0].Amount.String())
+	})
+
+	t.Run("writes no rate on a EUR invoice", func(t *testing.T) {
+		doc, _ := exportWithFormat(t, baseInvoice(), spfeubl.Format)
+		assert.Nil(t, doc.TaxExchangeRate)
+	})
+}
+
 func TestExportOrderReference(t *testing.T) {
 	inv := baseInvoice()
 	doc, _ := exportWithFormat(t, inv, spfeubl.Format)

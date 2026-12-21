@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "e701668207d4edeeb48579dae71271d9e2007015ab1076c81a09716b0a59df89"
+			"val": "0f52ab71fbd7b5e7044dbaf14e791aa64a0340449dd24c6f524c430ad379cfca"
 		}
 	},
 	"doc": {
@@ -19,6 +19,13 @@
 		"code": "EXP2026-0001",
 		"issue_date": "2026-11-15",
 		"currency": "USD",
+		"exchange_rates": [
+			{
+				"from": "USD",
+				"to": "EUR",
+				"amount": "0.92"
+			}
+		],
 		"tax": {
 			"rounding": "currency",
 			"ext": {

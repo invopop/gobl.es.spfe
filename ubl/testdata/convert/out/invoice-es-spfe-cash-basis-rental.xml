@@ -6,6 +6,10 @@
   <cbc:IssueDate>2026-11-15</cbc:IssueDate>
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:Annotation>
+    <cbc:SubjectCode>REG</cbc:SubjectCode>
+    <cbc:AnnotationContent>Régimen especial del criterio de caja.</cbc:AnnotationContent>
+  </cac:Annotation>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyName>

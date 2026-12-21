@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "bb1be215fa5019cad70615b4403d6c84cea754c48be0742d6b3eb0dd329b507a"
+			"val": "3bd6ee597559234bfd9467e1e8e185748819f3f8ed50198b828689041ff29ae7"
 		}
 	},
 	"doc": {
@@ -30,6 +30,7 @@
 					"key": "exempt",
 					"text": "Operación exenta de IVA conforme al artículo 20.Uno.9.º de la Ley 37/1992",
 					"ext": {
+						"cef-vatex": "VATEX-EU-132-1I",
 						"untdid-tax-category": "E"
 					}
 				}
@@ -97,6 +98,7 @@
 						"cat": "VAT",
 						"key": "exempt",
 						"ext": {
+							"cef-vatex": "VATEX-EU-132-1I",
 							"es-spfe-regime": "01",
 							"untdid-tax-category": "E"
 						}
@@ -121,6 +123,7 @@
 							{
 								"key": "exempt",
 								"ext": {
+									"cef-vatex": "VATEX-EU-132-1I",
 									"es-spfe-regime": "01",
 									"untdid-tax-category": "E"
 								},

@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "b9fc8a75ddf19a5ed1f47445ff1428b4fab5d5614f34a99407ffdbe404d8df92"
+			"val": "9add191c0e476faba43b112c2dcd4558e2eb401b9319fa5ca1e51d41c504c481"
 		}
 	},
 	"doc": {
@@ -111,6 +111,9 @@
 				"total": "925.00"
 			}
 		],
+		"ordering": {
+			"code": "PO-2026-001"
+		},
 		"payment": {
 			"terms": {
 				"notes": "Pago a 30 días"
@@ -155,6 +158,15 @@
 			"tax": "194.25",
 			"total_with_tax": "1119.25",
 			"payable": "1119.25"
-		}
+		},
+		"notes": [
+			{
+				"key": "general",
+				"text": "Factura emitida conforme a la Ley 18/2022",
+				"ext": {
+					"untdid-text-subject": "AAI"
+				}
+			}
+		]
 	}
 }

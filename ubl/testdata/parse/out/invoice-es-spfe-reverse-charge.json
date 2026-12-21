@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "9f704d84375adf05d440db63b348529495a76bfa60f665516d17794274a72553"
+			"val": "6ac53ba3183436c970e851919cfeb3186b58e5e82a5a847a168853fe12d5acfc"
 		}
 	},
 	"doc": {
@@ -30,6 +30,7 @@
 					"key": "reverse-charge",
 					"text": "Inversión del sujeto pasivo conforme al artículo 84.Uno.2.º f) de la Ley 37/1992",
 					"ext": {
+						"cef-vatex": "VATEX-EU-AE",
 						"untdid-tax-category": "AE"
 					}
 				}
@@ -97,6 +98,7 @@
 						"cat": "VAT",
 						"key": "reverse-charge",
 						"ext": {
+							"cef-vatex": "VATEX-EU-AE",
 							"es-spfe-regime": "01",
 							"untdid-tax-category": "AE"
 						}
@@ -121,6 +123,7 @@
 							{
 								"key": "reverse-charge",
 								"ext": {
+									"cef-vatex": "VATEX-EU-AE",
 									"es-spfe-regime": "01",
 									"untdid-tax-category": "AE"
 								},

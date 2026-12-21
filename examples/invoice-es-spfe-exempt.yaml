@@ -47,6 +47,8 @@ lines:
     taxes:
       - cat: "VAT"
         key: "exempt"
+        ext:
+          cef-vatex: "VATEX-EU-132-1I"
 
 payment:
   terms:

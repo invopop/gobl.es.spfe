@@ -22,6 +22,10 @@
     <cbc:DocumentTypeCode>I</cbc:DocumentTypeCode>
     <cbc:DocumentDescription>Rectificativa por diferencias</cbc:DocumentDescription>
   </cac:AdditionalDocumentReference>
+  <cac:Annotation>
+    <cbc:SubjectCode>REG</cbc:SubjectCode>
+    <cbc:AnnotationContent>Facturación por el destinatario.</cbc:AnnotationContent>
+  </cac:Annotation>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyName>

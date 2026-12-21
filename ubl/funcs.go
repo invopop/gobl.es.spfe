@@ -11,7 +11,9 @@ import (
 	"github.com/invopop/gobl/addons/es/tbai"
 	"github.com/invopop/gobl/bill"
 	"github.com/invopop/gobl/cal"
+	"github.com/invopop/gobl/catalogues/untdid"
 	"github.com/invopop/gobl/cbc"
+	"github.com/invopop/gobl/currency"
 	"github.com/invopop/gobl/head"
 	"github.com/invopop/gobl/i18n"
 	"github.com/invopop/gobl/l10n"
@@ -34,6 +36,9 @@ const (
 	// QR system names written to cbc:DocumentDescription (BT-123, BT-ES-25).
 	qrSystemVerifactu = "VERIFACTU"
 	qrSystemTicketBAI = "TICKETBAI"
+
+	// Subject code of the mentions that Spanish rules require (BT-21).
+	noteSubjectRegulatory = "REG"
 
 	// Supporting document reference URNs (BG-24, BT-122, list L10).
 	refPrefix        = "urn:aeat:names:specification:schema:"
@@ -84,9 +89,12 @@ func exportInvoice(_ *goblubl.Format, env *gobl.Envelope, doc goblubl.Document) 
 
 func exportDocument(env *gobl.Envelope, inv *bill.Invoice, out *goblubl.Invoice) {
 	exportDates(inv, out)
+	exportNotes(inv, out)
+	exportBuyerReference(out)
 	exportOrderReference(out)
 	exportDocumentRefs(env, inv, out)
 	exportPaidDate(inv, out)
+	exportTaxExchangeRate(inv, out)
 }
 
 // ExportFaithfulCopy marks the document as a faithful copy, for invoices
@@ -111,8 +119,9 @@ func importInvoice(_ *goblubl.Format, doc goblubl.Document, env *gobl.Envelope) 
 	importQR(in, env.Head)
 	importType(in, inv)
 	importParties(in, inv)
-	importTaxSchemes(in, inv)
+	importTaxSchemes(inv)
 	importLines(in, inv)
+	importTaxBreakdown(in, inv)
 	importWithholdings(in, inv)
 	importChargeTaxes(in, inv)
 	return nil
@@ -120,6 +129,8 @@ func importInvoice(_ *goblubl.Format, doc goblubl.Document, env *gobl.Envelope) 
 
 func importDocument(in *goblubl.Invoice, inv *bill.Invoice) {
 	importDates(inv)
+	importNotes(in, inv)
+	importBuyerReference(in, inv)
 	importDocumentRefs(in, inv)
 	importPaidDate(in, inv)
 }
@@ -142,11 +153,121 @@ func importDates(inv *bill.Invoice) {
 	}
 }
 
+// exportNotes writes the notes as UBL 2.5 annotations, followed by the legal
+// mentions (BG-1, EN 16931:2026).
+func exportNotes(inv *bill.Invoice, out *goblubl.Invoice) {
+	out.Note = nil
+	out.Annotation = nil
+	for _, n := range inv.Notes {
+		if n == nil || n.Text == "" {
+			continue
+		}
+		annotation := goblubl.Annotation{AnnotationContent: n.Text}
+		if code := n.Ext.Get(untdid.ExtKeyTextSubject); code != cbc.CodeEmpty {
+			subject := code.String()
+			annotation.SubjectCode = &subject
+		}
+		out.Annotation = append(out.Annotation, annotation)
+	}
+	exportLegalMentions(inv, out)
+}
+
+// exportLegalMentions writes the tax notes with no tax category, such as the
+// ones of self-billing or cash basis, which are not exemption reasons (BT-21).
+// An imported invoice already has the mention in its notes, and is not repeated.
+func exportLegalMentions(inv *bill.Invoice, out *goblubl.Invoice) {
+	if inv.Tax == nil {
+		return
+	}
+	subject := noteSubjectRegulatory
+	for _, n := range inv.Tax.Notes {
+		if n == nil || n.Text == "" || n.Ext.Has(untdid.ExtKeyTaxCategory) ||
+			slices.ContainsFunc(out.Annotation, func(a goblubl.Annotation) bool { return a.AnnotationContent == n.Text }) {
+			continue
+		}
+		out.Annotation = append(out.Annotation, goblubl.Annotation{
+			SubjectCode:       &subject,
+			AnnotationContent: n.Text,
+		})
+	}
+}
+
+// importNotes reads the UBL 2.5 annotations as the notes (BG-1, EN 16931:2026).
+func importNotes(in *goblubl.Invoice, inv *bill.Invoice) {
+	var notes []*org.Note
+	for _, a := range in.Annotation {
+		text := strings.TrimSpace(a.AnnotationContent)
+		if text == "" {
+			continue
+		}
+		n := &org.Note{Text: text}
+		if a.SubjectCode != nil {
+			if code := strings.TrimSpace(*a.SubjectCode); code != "" {
+				n.Ext = tax.ExtensionsOf(cbc.CodeMap{untdid.ExtKeyTextSubject: cbc.Code(code)})
+			}
+		}
+		notes = append(notes, n)
+	}
+	if len(notes) > 0 {
+		inv.Notes = notes
+	}
+}
+
+// exportBuyerReference moves the buyer reference to the UBL 2.5
+// cac:BuyerAssignedReference (BT-10, EN 16931:2026).
+func exportBuyerReference(out *goblubl.Invoice) {
+	if out.BuyerReference == "" {
+		return
+	}
+	out.BuyerAssignedReference = []goblubl.BuyerAssignedReference{
+		{BuyerReference: out.BuyerReference},
+	}
+	out.BuyerReference = ""
+}
+
+// importBuyerReference reads the first UBL 2.5 cac:BuyerAssignedReference as the
+// ordering code (BT-10, EN 16931:2026).
+func importBuyerReference(in *goblubl.Invoice, inv *bill.Invoice) {
+	for _, ref := range in.BuyerAssignedReference {
+		if code := strings.TrimSpace(ref.BuyerReference); code != "" {
+			if inv.Ordering == nil {
+				inv.Ordering = new(bill.Ordering)
+			}
+			inv.Ordering.Code = cbc.Code(code)
+			return
+		}
+	}
+}
+
 // exportOrderReference drops the order number that the base export makes up when
 // there is none (BT-13). UBL needs it next to a sales order (BT-14).
 func exportOrderReference(out *goblubl.Invoice) {
 	if ref := out.OrderReference; ref != nil && ref.ID == goblubl.OrderReferenceNotApplicable && ref.SalesOrderID == "" {
 		out.OrderReference = nil
+	}
+}
+
+// exportTaxExchangeRate writes the exchange rate to the VAT accounting currency,
+// when there is one (BT-6, BT-167, EN 16931:2026).
+func exportTaxExchangeRate(inv *bill.Invoice, out *goblubl.Invoice) {
+	if out.TaxCurrencyCode == "" {
+		return
+	}
+	rate := currency.MatchExchangeRate(inv.ExchangeRates, inv.Currency, currency.Code(out.TaxCurrencyCode))
+	if rate == nil {
+		return
+	}
+	source := inv.Currency.String()
+	target := out.TaxCurrencyCode
+	amount := rate.Amount.String()
+	out.TaxExchangeRate = &goblubl.ExchangeRate{
+		SourceCurrencyCode: &source,
+		TargetCurrencyCode: &target,
+		CalculationRate:    &amount,
+	}
+	if rate.At != nil {
+		date := rate.At.Date().String()
+		out.TaxExchangeRate.Date = &date
 	}
 }
 
@@ -697,6 +818,9 @@ func importLines(in *goblubl.Invoice, inv *bill.Invoice) {
 		if inLine.Item != nil && inLine.Item.AdditionalItemProperty != nil && line.Item != nil {
 			importLineProperties(line, *inLine.Item.AdditionalItemProperty)
 		}
+		if inLine.Item != nil {
+			importLineTax(line, inLine.Item)
+		}
 
 		chIdx := 0
 		for _, ac := range inLine.AllowanceCharge {
@@ -772,11 +896,14 @@ func importLineProperties(line *bill.Line, props []goblubl.AdditionalItemPropert
 	setLineRegimes(line.Taxes, regimes)
 }
 
+// setLineRegimes puts the lowest key first, as the addon does, because the import
+// reads it before Calculate.
 func setLineRegimes(taxes tax.Set, keys []cbc.Code) {
 	tc := lineTaxCombo(taxes)
 	if tc == nil {
 		return
 	}
+	slices.Sort(keys)
 	if len(keys) > 0 {
 		tc.Ext = tc.Ext.Set(addon.ExtKeyRegime, keys[0])
 	}

@@ -154,16 +154,7 @@ func TestRoundTripExamples(t *testing.T) {
 			env := parseUBLFile(t, file)
 
 			t.Run("validate", func(t *testing.T) {
-				err := env.Validate()
-				if name == "invoice-es-spfe-export-usd.xml" {
-					// Zero-tax USD export carries 0.00 tax in both USD and EUR
-					// and no TaxExchangeRate, so the exchange rate to EUR
-					// cannot be recovered on import (BT-6).
-					require.Error(t, err)
-					assert.Contains(t, err.Error(), "GOBL-ES-SPFE-BILL-INVOICE-02")
-					return
-				}
-				assert.NoError(t, err)
+				assert.NoError(t, env.Validate())
 			})
 
 			t.Run("round-trip", func(t *testing.T) {

@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "cef5c566ef540bad037bba4325dfcb4665dfc831447349dc1e8d7472cd200f8c"
+			"val": "cbc0053bf9c3a2f4bd81e2b839bf149ac1c4111f739306dd1087e6e8324f20b8"
 		}
 	},
 	"doc": {
@@ -130,6 +130,14 @@
 			"tax": "315.00",
 			"total_with_tax": "1815.00",
 			"payable": "1815.00"
-		}
+		},
+		"notes": [
+			{
+				"text": "Régimen especial del criterio de caja.",
+				"ext": {
+					"untdid-text-subject": "REG"
+				}
+			}
+		]
 	}
 }
