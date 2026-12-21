@@ -20,6 +20,10 @@
     <cbc:ID>urn:aeat:names:specification:schema:RECT:MODALIDAD</cbc:ID>
     <cbc:DocumentTypeCode>I</cbc:DocumentTypeCode>
   </cac:AdditionalDocumentReference>
+  <cac:Annotation>
+    <cbc:SubjectCode>REG</cbc:SubjectCode>
+    <cbc:AnnotationContent>Facturación por el destinatario.</cbc:AnnotationContent>
+  </cac:Annotation>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyName>

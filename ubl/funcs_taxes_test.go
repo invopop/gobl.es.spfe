@@ -443,3 +443,352 @@ func TestImportChargeTaxes(t *testing.T) {
 		assert.Empty(t, got.Discounts[0].Ext.Get(addon.ExtKeyTaxType))
 	})
 }
+
+func TestLineExemptions(t *testing.T) {
+	exemptLine := func(name, vatex string) *bill.Line {
+		return &bill.Line{
+			Quantity: num.MakeAmount(1, 0),
+			Item:     &org.Item{Name: name, Price: num.NewAmount(5000, 2)},
+			Taxes: tax.Set{
+				{
+					Category: tax.CategoryVAT,
+					Key:      tax.KeyExempt,
+					Ext:      tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: cbc.Code(vatex)}),
+				},
+			},
+		}
+	}
+	exemptNote := func(vatex, text string) *tax.Note {
+		return &tax.Note{
+			Category: tax.CategoryVAT,
+			Key:      tax.KeyExempt,
+			Text:     text,
+			Ext:      tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: cbc.Code(vatex)}),
+		}
+	}
+
+	t.Run("writes the code and the reason of each code on lines and subtotals", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Lines = []*bill.Line{
+			exemptLine("Formación", "VATEX-EU-132-1I"),
+			exemptLine("Asistencia sanitaria", "VATEX-EU-132-1C"),
+		}
+		inv.Tax = &bill.Tax{Notes: []*tax.Note{
+			exemptNote("VATEX-EU-132-1I", "Exenta: enseñanza"),
+			exemptNote("VATEX-EU-132-1C", "Exenta: asistencia sanitaria"),
+		}}
+		doc, got := roundTrip(t, inv)
+
+		for i, want := range []struct{ code, reason string }{
+			{"VATEX-EU-132-1I", "Exenta: enseñanza"},
+			{"VATEX-EU-132-1C", "Exenta: asistencia sanitaria"},
+		} {
+			line := doc.InvoiceLines[i].Item.ClassifiedTaxCategory
+			assert.Equal(t, want.code, *line.TaxExemptionReasonCode)
+			assert.Equal(t, want.reason, *line.TaxExemptionReason)
+			subtotal := doc.TaxTotal[0].TaxSubtotal[i].TaxCategory
+			assert.Equal(t, want.code, *subtotal.TaxExemptionReasonCode)
+			assert.Equal(t, want.reason, *subtotal.TaxExemptionReason)
+			assert.Equal(t, cbc.Code(want.code), got.Lines[i].Taxes[0].Ext.Get(cef.ExtKeyVATEX))
+			assert.Equal(t, cbc.Code(want.code), got.Tax.Notes[i].Ext.Get(cef.ExtKeyVATEX))
+		}
+	})
+
+	t.Run("keeps the code and the reason of each document charge and discount", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Lines = []*bill.Line{
+			exemptLine("Formación", "VATEX-EU-132-1I"),
+			exemptLine("Asistencia sanitaria", "VATEX-EU-132-1C"),
+		}
+		inv.Charges = []*bill.Charge{
+			{Reason: "Material", Amount: num.MakeAmount(1000, 2), Taxes: exemptLine("", "VATEX-EU-132-1I").Taxes},
+		}
+		inv.Discounts = []*bill.Discount{
+			{Reason: "Descuento", Amount: num.MakeAmount(500, 2), Taxes: exemptLine("", "VATEX-EU-132-1C").Taxes},
+		}
+		inv.Tax = &bill.Tax{Notes: []*tax.Note{
+			exemptNote("VATEX-EU-132-1I", "Exenta: enseñanza"),
+			exemptNote("VATEX-EU-132-1C", "Exenta: asistencia sanitaria"),
+		}}
+		doc, got := roundTrip(t, inv)
+
+		assert.Equal(t, "Exenta: enseñanza", *doc.AllowanceCharge[0].TaxCategory[0].TaxExemptionReason)
+		assert.Equal(t, "Exenta: asistencia sanitaria", *doc.AllowanceCharge[1].TaxCategory[0].TaxExemptionReason)
+		assert.Equal(t, cbc.Code("VATEX-EU-132-1I"), got.Charges[0].Taxes[0].Ext.Get(cef.ExtKeyVATEX))
+		assert.Equal(t, cbc.Code("VATEX-EU-132-1C"), got.Discounts[0].Taxes[0].Ext.Get(cef.ExtKeyVATEX))
+	})
+
+	t.Run("a note with another code is not used", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Lines = []*bill.Line{exemptLine("Formación", "VATEX-EU-132-1I")}
+		inv.Tax = &bill.Tax{Notes: []*tax.Note{
+			exemptNote("VATEX-EU-132-1C", "Exenta: asistencia sanitaria"),
+			{Category: tax.CategoryVAT, Key: tax.KeyExempt, Text: "Exenta"},
+		}}
+		doc, _ := exportWithFormat(t, inv, spfeubl.Format)
+		assert.Equal(t, "Exenta", *doc.InvoiceLines[0].Item.ClassifiedTaxCategory.TaxExemptionReason)
+		assert.Equal(t, "Exenta", *doc.TaxTotal[0].TaxSubtotal[0].TaxCategory.TaxExemptionReason)
+	})
+
+	t.Run("travel agencies do not take the note of an exempt line", func(t *testing.T) {
+		travel := exemptLine("Viaje", "VATEX-EU-D")
+		travel.Taxes[0].Ext = travel.Taxes[0].Ext.Set(addon.ExtKeyRegime, addon.RegimeTravelAgencies)
+		inv := baseInvoice()
+		inv.Lines = []*bill.Line{travel, exemptLine("Formación", "VATEX-EU-132-1I")}
+		inv.Tax = &bill.Tax{Notes: []*tax.Note{
+			{Category: tax.CategoryVAT, Key: tax.KeyExempt, Text: "Exenta: enseñanza"},
+		}}
+		doc, _ := exportWithFormat(t, inv, spfeubl.Format)
+		assert.Nil(t, doc.InvoiceLines[0].Item.ClassifiedTaxCategory.TaxExemptionReason)
+		assert.Nil(t, doc.TaxTotal[0].TaxSubtotal[0].TaxCategory.TaxExemptionReason)
+		assert.Equal(t, "Exenta: enseñanza", *doc.InvoiceLines[1].Item.ClassifiedTaxCategory.TaxExemptionReason)
+
+		inv.Tax.Notes = append(inv.Tax.Notes, exemptNote("VATEX-EU-D", "Régimen especial de las agencias de viajes"))
+		doc, _ = exportWithFormat(t, inv, spfeubl.Format)
+		assert.Equal(t, "Régimen especial de las agencias de viajes", *doc.InvoiceLines[0].Item.ClassifiedTaxCategory.TaxExemptionReason)
+		assert.Equal(t, "Exenta: enseñanza", *doc.InvoiceLines[1].Item.ClassifiedTaxCategory.TaxExemptionReason)
+	})
+}
+
+func TestImportChargeCombos(t *testing.T) {
+	exempt := func(cat cbc.Code) tax.Set {
+		return tax.Set{{Category: cat, Key: tax.KeyExempt, Ext: tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: "VATEX-EU-132-1I"})}}
+	}
+	exemptInvoice := func(lineTaxes ...cbc.Code) *bill.Invoice {
+		inv := baseInvoice()
+		inv.Lines = nil
+		inv.Tax = new(bill.Tax)
+		for _, cat := range lineTaxes {
+			inv.Lines = append(inv.Lines, &bill.Line{
+				Quantity: num.MakeAmount(1, 0),
+				Item:     &org.Item{Name: "Formación", Price: num.NewAmount(5000, 2)},
+				Taxes:    exempt(cat),
+			})
+			inv.Tax.Notes = append(inv.Tax.Notes, &tax.Note{Category: cat, Key: tax.KeyExempt, Text: "Exenta"})
+		}
+		inv.Discounts = []*bill.Discount{
+			{Reason: "Descuento", Amount: num.MakeAmount(500, 2), Taxes: exempt(es.TaxCategoryIGIC)},
+		}
+		return inv
+	}
+
+	t.Run("IGIC when all the lines of its category are IGIC", func(t *testing.T) {
+		_, got := roundTrip(t, exemptInvoice(es.TaxCategoryIGIC))
+		combo := got.Discounts[0].Taxes[0]
+		assert.Equal(t, es.TaxCategoryIGIC, combo.Category)
+		assert.Equal(t, tax.KeyExempt, combo.Key)
+		require.Len(t, got.Tax.Notes, 1)
+		assert.Equal(t, es.TaxCategoryIGIC, got.Tax.Notes[0].Category)
+	})
+
+	t.Run("the regime key all the lines of its category share", func(t *testing.T) {
+		for regime, combo := range map[cbc.Code]tax.Combo{
+			addon.RegimeTravelAgencies: {Category: tax.CategoryVAT, Key: tax.KeyExempt, Ext: tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: "VATEX-EU-D"})},
+			addon.RegimeUsedGoods:      {Category: tax.CategoryVAT, Key: tax.KeyExempt, Ext: tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: "VATEX-EU-F"})},
+			addon.RegimeEntityGroup:    {Category: tax.CategoryVAT, Rate: tax.RateGeneral},
+			addon.RegimeCashBasis:      {Category: tax.CategoryVAT, Rate: tax.RateGeneral},
+		} {
+			combo.Ext = combo.Ext.Set(addon.ExtKeyRegime, regime)
+			line, charge := combo, combo
+			inv := baseInvoice()
+			inv.Lines[0].Taxes = tax.Set{&line}
+			inv.Charges = []*bill.Charge{
+				{Reason: "Gastos de gestión", Amount: num.MakeAmount(500, 2), Taxes: tax.Set{&charge}},
+			}
+			_, got := roundTrip(t, inv)
+			assert.Equal(t, line.Ext, got.Charges[0].Taxes[0].Ext, regime)
+		}
+	})
+
+	t.Run("the default regime key when the lines of its category have several", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Lines = append(inv.Lines, &bill.Line{
+			Quantity: num.MakeAmount(1, 0),
+			Item:     &org.Item{Name: "Alquiler", Price: num.NewAmount(5000, 2)},
+			Taxes: tax.Set{{
+				Category: tax.CategoryVAT,
+				Rate:     tax.RateGeneral,
+				Ext:      tax.ExtensionsOf(cbc.CodeMap{addon.ExtKeyRegime: addon.RegimeBusinessPremisesRental}),
+			}},
+		})
+		inv.Discounts = []*bill.Discount{
+			{Reason: "Descuento", Amount: num.MakeAmount(500, 2), Taxes: tax.Set{{Category: tax.CategoryVAT, Rate: tax.RateGeneral}}},
+		}
+		_, got := roundTrip(t, inv)
+		assert.Equal(t, addon.RegimeGeneral, got.Discounts[0].Taxes[0].Ext.Get(addon.ExtKeyRegime))
+	})
+
+	t.Run("VAT when the lines of its category have both taxes", func(t *testing.T) {
+		doc, _ := exportWithFormat(t, exemptInvoice(es.TaxCategoryIGIC, tax.CategoryVAT), spfeubl.Format)
+		_, got := importUBLDoc(t, doc)
+		assert.Equal(t, tax.CategoryVAT, got.Discounts[0].Taxes[0].Category)
+	})
+}
+
+func TestEquivalenceSurcharge(t *testing.T) {
+	surchargeInvoice := func(inv *bill.Invoice) *bill.Invoice {
+		inv.Lines[0].Taxes = tax.Set{{Category: tax.CategoryVAT, Rate: "general+eqs"}}
+		inv.Charges = []*bill.Charge{
+			{
+				Reason: "Transporte",
+				Amount: num.MakeAmount(2000, 2),
+				Taxes:  tax.Set{{Category: tax.CategoryVAT, Rate: "general+eqs"}},
+			},
+		}
+		return inv
+	}
+
+	t.Run("adds the surcharge subtotal in category N and reads it back", func(t *testing.T) {
+		doc, got := roundTrip(t, surchargeInvoice(baseInvoice()))
+		subtotals := doc.TaxTotal[0].TaxSubtotal
+		require.Len(t, subtotals, 2)
+		for _, st := range subtotals {
+			assert.Equal(t, "N", st.TaxCategory.ID.Value)
+			assert.Equal(t, "120.00", st.TaxableAmount.Value)
+		}
+		assert.Equal(t, "25.20", subtotals[0].TaxAmount.Value)
+		assert.Equal(t, "5.2", *subtotals[1].TaxCategory.Percent)
+		assert.Equal(t, "6.24", subtotals[1].TaxAmount.Value)
+		// BR-CO-14: the VAT total is the sum of the subtotals.
+		assert.Equal(t, "31.44", doc.TaxTotal[0].TaxAmount.Value)
+
+		for _, tc := range []*tax.Combo{got.Lines[0].Taxes[0], got.Charges[0].Taxes[0]} {
+			require.NotNil(t, tc.Surcharge)
+			assert.Equal(t, "5.2%", tc.Surcharge.String())
+		}
+	})
+
+	t.Run("negates the surcharge on a credit note, keeping its rate", func(t *testing.T) {
+		doc, got := roundTrip(t, surchargeInvoice(baseCreditNote()))
+		surcharge := doc.TaxTotal[0].TaxSubtotal[1]
+		assert.Equal(t, "-120.00", surcharge.TaxableAmount.Value)
+		assert.Equal(t, "-6.24", surcharge.TaxAmount.Value)
+		assert.Equal(t, "5.2", *surcharge.TaxCategory.Percent)
+		assert.Equal(t, "-31.44", doc.TaxTotal[0].TaxAmount.Value)
+		assert.Equal(t, bill.InvoiceTypeCreditNote, got.Type)
+		assert.NotNil(t, got.Lines[0].Taxes[0].Surcharge)
+	})
+
+	t.Run("pairs surcharges with their rates in any subtotal order", func(t *testing.T) {
+		inv := baseInvoice()
+		inv.Lines[0].Taxes = tax.Set{{Category: tax.CategoryVAT, Rate: "general+eqs"}}
+		inv.Lines = append(inv.Lines, &bill.Line{
+			Quantity: num.MakeAmount(1, 0),
+			Item:     &org.Item{Name: "Libros", Price: num.NewAmount(10000, 2)},
+			Taxes:    tax.Set{{Category: tax.CategoryVAT, Rate: "reduced+eqs"}},
+		})
+		doc, _ := exportWithFormat(t, inv, spfeubl.Format)
+		st := doc.TaxTotal[0].TaxSubtotal
+		require.Len(t, st, 4) // 21%, 5.2%, 10%, 1.4%
+		orders := map[string][]goblubl.TaxSubtotal{
+			"reversed": {st[1], st[0], st[3], st[2]},
+			"grouped":  {st[0], st[2], st[1], st[3]},
+			"crossed":  {st[0], st[2], st[3], st[1]},
+		}
+		for name, order := range orders {
+			t.Run(name, func(t *testing.T) {
+				doc.TaxTotal[0].TaxSubtotal = order
+				_, got := importUBLDoc(t, doc)
+				require.NotNil(t, got.Lines[0].Taxes[0].Surcharge)
+				assert.Equal(t, "5.2%", got.Lines[0].Taxes[0].Surcharge.String())
+				require.NotNil(t, got.Lines[1].Taxes[0].Surcharge)
+				assert.Equal(t, "1.4%", got.Lines[1].Taxes[0].Surcharge.String())
+			})
+		}
+	})
+
+	t.Run("reads no surcharge for a group of entities with two rates on one base", func(t *testing.T) {
+		inv := baseInvoice()
+		group := tax.ExtensionsOf(cbc.CodeMap{addon.ExtKeyRegime: addon.RegimeEntityGroup})
+		inv.Lines[0].Taxes[0].Ext = group
+		inv.Lines = append(inv.Lines, &bill.Line{
+			Quantity: num.MakeAmount(1, 0),
+			Item:     &org.Item{Name: "Libros", Price: num.NewAmount(10000, 2)},
+			Taxes:    tax.Set{{Category: tax.CategoryVAT, Rate: "reduced", Ext: group}},
+		})
+		_, got := roundTrip(t, inv)
+		assert.Nil(t, got.Lines[0].Taxes[0].Surcharge)
+		assert.Nil(t, got.Lines[1].Taxes[0].Surcharge)
+	})
+
+	t.Run("reads the surcharge next to a withholding", func(t *testing.T) {
+		inv := surchargeInvoice(baseInvoice())
+		inv.Charges = nil
+		inv.Lines[0].Taxes = append(inv.Lines[0].Taxes, &tax.Combo{Category: es.TaxCategoryIRPF, Rate: es.TaxRatePro})
+		_, got := roundTrip(t, inv)
+		require.Len(t, got.Lines[0].Taxes, 2)
+		assert.NotNil(t, got.Lines[0].Taxes[0].Surcharge)
+		assert.Equal(t, es.TaxCategoryIRPF, got.Lines[0].Taxes[1].Category)
+	})
+}
+
+func TestNonGeneralTaxCategories(t *testing.T) {
+	cases := []struct {
+		name  string
+		combo *tax.Combo
+		note  *tax.Note
+		cat   string
+	}{
+		{
+			name:  "IGIC exempt",
+			combo: &tax.Combo{Category: es.TaxCategoryIGIC, Key: tax.KeyExempt, Ext: tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: "VATEX-EU-132-1I"})},
+			note:  &tax.Note{Category: es.TaxCategoryIGIC, Key: tax.KeyExempt, Text: "Exenta de IGIC"},
+			cat:   "E",
+		},
+		{
+			name:  "IGIC export",
+			combo: &tax.Combo{Category: es.TaxCategoryIGIC, Key: tax.KeyExport},
+			cat:   "G",
+		},
+		{
+			name:  "IPSI exempt",
+			combo: &tax.Combo{Category: es.TaxCategoryIPSI, Key: tax.KeyExempt, Ext: tax.ExtensionsOf(cbc.CodeMap{cef.ExtKeyVATEX: "VATEX-EU-132-1I"})},
+			note:  &tax.Note{Category: es.TaxCategoryIPSI, Key: tax.KeyExempt, Text: "Exenta de IPSI"},
+			cat:   "E",
+		},
+		{
+			name: "VAT travel agencies",
+			combo: &tax.Combo{
+				Category: tax.CategoryVAT,
+				Key:      tax.KeyExempt,
+				Ext:      tax.ExtensionsOf(cbc.CodeMap{addon.ExtKeyRegime: addon.RegimeTravelAgencies, cef.ExtKeyVATEX: "VATEX-EU-D"}),
+			},
+			note: &tax.Note{Category: tax.CategoryVAT, Key: tax.KeyExempt, Text: "Régimen especial de las agencias de viajes"},
+			cat:  "D",
+		},
+		{
+			name: "IGIC used goods",
+			combo: &tax.Combo{
+				Category: es.TaxCategoryIGIC,
+				Key:      tax.KeyExempt,
+				Ext:      tax.ExtensionsOf(cbc.CodeMap{addon.ExtKeyRegime: addon.RegimeUsedGoods}),
+			},
+			cat: "F",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			inv := baseInvoice()
+			inv.Lines[0].Taxes = tax.Set{tc.combo}
+			if tc.note != nil {
+				inv.Tax = &bill.Tax{Notes: []*tax.Note{tc.note}}
+			}
+			doc, got := roundTrip(t, inv)
+			line := doc.InvoiceLines[0].Item.ClassifiedTaxCategory
+			assert.Equal(t, tc.cat, line.ID.Value)
+			assert.Equal(t, "VAT", line.TaxScheme.ID.Value)
+			assert.Equal(t, "0", *line.Percent)
+			assert.Equal(t, "0.00", doc.TaxTotal[0].TaxAmount.Value)
+
+			combo := got.Lines[0].Taxes[0]
+			assert.Equal(t, tc.combo.Category, combo.Category)
+			assert.Equal(t, tc.combo.Key, combo.Key)
+			assert.Equal(t, cbc.Code(tc.cat), combo.Ext.Get("untdid-tax-category"))
+			if tc.note != nil {
+				require.Len(t, got.Tax.Notes, 1)
+				assert.Equal(t, tc.note.Category, got.Tax.Notes[0].Category)
+				assert.Equal(t, tc.note.Text, *line.TaxExemptionReason)
+			}
+		})
+	}
+}

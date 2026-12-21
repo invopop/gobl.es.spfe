@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "addc88a9ae4f7653448a261ba89a8ed7f9eecbfd50bf68b6bf9f22f7ccaf76aa"
+			"val": "ce803daf74edd3e450facdb2626e6c4cc81373405e457dd66676320b69d54106"
 		}
 	},
 	"doc": {
@@ -191,6 +191,11 @@
 			"tax": "13.32",
 			"total_with_tax": "146.52",
 			"payable": "146.52"
-		}
+		},
+		"notes": [
+			{
+				"text": "fasdfasdf"
+			}
+		]
 	}
 }

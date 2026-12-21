@@ -61,6 +61,11 @@
   <cac:PaymentTerms>
     <cbc:Note>Net 30 days</cbc:Note>
   </cac:PaymentTerms>
+  <cac:TaxExchangeRate>
+    <cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode>
+    <cbc:TargetCurrencyCode>EUR</cbc:TargetCurrencyCode>
+    <cbc:CalculationRate>0.92</cbc:CalculationRate>
+  </cac:TaxExchangeRate>
   <cac:TaxTotal>
     <cbc:TaxAmount currencyID="USD">0.00</cbc:TaxAmount>
     <cac:TaxSubtotal>
@@ -94,6 +99,7 @@
       <cac:ClassifiedTaxCategory>
         <cbc:ID>G</cbc:ID>
         <cbc:Percent>0</cbc:Percent>
+        <cbc:TaxExemptionReason>Exenta por aplicación del artículo 21 de la Ley 37/1992 del IVA</cbc:TaxExemptionReason>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>

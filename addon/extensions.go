@@ -210,12 +210,14 @@ var extensions = []*cbc.Definition{
 			i18n.EN: here.Doc(`
 				Tax regime key for VAT (Annex I, list L3A), IGIC (list L3B) and
 				IPSI (list L3C) operations. Defaults to ~01~ for VAT, IGIC and
-				IPSI combos, and ~02~ for VAT exports.
+				IPSI combos, ~02~ for VAT and IGIC exports, and ~19~ for exempt
+				IPSI combos.
 			`),
 			i18n.ES: here.Doc(`
 				Clave de régimen para operaciones sujetas a IVA (Anexo I, lista L3A),
 				IGIC (lista L3B) e IPSI (lista L3C). Por defecto toma el valor ~01~
-				para IVA, IGIC e IPSI, y ~02~ para exportaciones de IVA.
+				para IVA, IGIC e IPSI, ~02~ para exportaciones de IVA e IGIC, y
+				~19~ para operaciones exentas de IPSI.
 			`),
 		},
 		Values: []*cbc.Definition{

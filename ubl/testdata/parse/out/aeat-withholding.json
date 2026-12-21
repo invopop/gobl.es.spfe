@@ -4,7 +4,7 @@
 		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
 		"dig": {
 			"alg": "sha256",
-			"val": "35cc0e864e4c808915945da3a5208f81b3424c9b109520ec3ccf54049fa36efa"
+			"val": "1b3e5e9039ef4bfbc48fb7525519c5576c13ccdbecbbcbde88b3ffac71b8c2aa"
 		}
 	},
 	"doc": {
@@ -193,6 +193,11 @@
 			"total_with_tax": "135.52",
 			"retained_tax": "18.48",
 			"payable": "117.04"
-		}
+		},
+		"notes": [
+			{
+				"text": "fasdfasdf"
+			}
+		]
 	}
 }

@@ -4,7 +4,7 @@
 		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
 		"dig": {
 			"alg": "sha256",
-			"val": "a6dc1d2f4550e506109263d7b039dea20bbe933265bfffb97e5a7c1707afdc88"
+			"val": "71c1e6e0f171ab54dc8ef2e13bf0eb55e5898d676c8e70666e85f1b5afdf7ec6"
 		}
 	},
 	"doc": {
@@ -95,6 +95,7 @@
 						"cat": "VAT",
 						"key": "exempt",
 						"ext": {
+							"cef-vatex": "VATEX-EU-132-1I",
 							"es-spfe-regime": "01",
 							"untdid-tax-category": "E"
 						}
@@ -119,6 +120,7 @@
 							{
 								"key": "exempt",
 								"ext": {
+									"cef-vatex": "VATEX-EU-132-1I",
 									"es-spfe-regime": "01",
 									"untdid-tax-category": "E"
 								},

@@ -47,12 +47,14 @@ func init() {
 		norm.For(normalizeLineCharge),
 		norm.For(normalizeAttribute),
 		norm.For(normalizeTaxCombo),
+		norm.For(normalizeTaxNote),
 	)
 }
 
 func newAddon() *tax.AddonDef {
 	return &tax.AddonDef{
 		Key: V1,
+		// The 2017 EN 16931 addon until EN 16931:2026 support is available.
 		Requires: []cbc.Key{
 			en16931.V2017,
 		},

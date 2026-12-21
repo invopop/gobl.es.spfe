@@ -7,6 +7,13 @@
   <cbc:IssueDate>2026-11-15</cbc:IssueDate>
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:BuyerAssignedReference>
+    <cbc:BuyerReference>PO-2026-001</cbc:BuyerReference>
+  </cac:BuyerAssignedReference>
+  <cac:Annotation>
+    <cbc:SubjectCode>AAI</cbc:SubjectCode>
+    <cbc:AnnotationContent>Factura emitida conforme a la Ley 18/2022</cbc:AnnotationContent>
+  </cac:Annotation>
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyName>

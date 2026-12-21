@@ -8,6 +8,13 @@ issue_date: "2026-11-15"
 series: "F2026"
 code: "0001"
 
+ordering:
+  code: "PO-2026-001"
+
+notes:
+  - key: "general"
+    text: "Factura emitida conforme a la Ley 18/2022"
+
 supplier:
   tax_id:
     country: "ES"

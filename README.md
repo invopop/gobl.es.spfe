@@ -67,10 +67,14 @@ Use `spfe.KeyFaithful` for a faithful copy. With gobl.ubl directly, pass
 | --- | --- |
 | `es-spfe-correction-type` | Reason of a corrective invoice, credit note, or debit note (list L2.A). `R1` when missing. |
 | `es-spfe-correction-mode` | Whether a correction is by differences or by substitution (list L2.B). Always set from the invoice type. For a substitution, correct the invoice with GOBL's `copy_tax` option: it copies the tax totals of the original invoice, which are written as the rectified amounts (`BT-ES-29`). |
-| `es-spfe-regime` | Regime key of a VAT, IGIC, or IPSI tax (lists L3A, L3B, L3C). `01` when missing, or `02` for VAT exports. Tags such as `cash-basis` do not set it. |
+| `es-spfe-regime` | Regime key of a VAT, IGIC, or IPSI tax (lists L3A, L3B, L3C). `01` when missing, `02` for VAT and IGIC exports, or `19` for exempt IPSI. Tags such as `cash-basis` do not set it. Used goods (`03`) and travel agencies (`05`) also need `key: exempt` on the tax. |
 | `es-spfe-withholding` | Type of an IRPF or IRNR withholding (list L5), always required. `01` when missing with the rates `pro` and `pro-start`. |
 | `es-spfe-property` | Situation of a leased property (list L6), on the item attribute with its cadastral reference. |
 | `es-spfe-tax-type` | Tax other than VAT that a charge stands for (list L9). `RESTO` when missing on a line charge. |
+
+Exempt and not-subject taxes, and travel agencies, need a `cef-vatex` code, as the AEAT
+refuses a text alone. When missing, reverse charge gets `VATEX-EU-AE` and used goods
+`VATEX-EU-F`.
 
 Spanish tax IDs are written as NIFs. Set `tax_id.scheme: VAT` to write one as a VAT
 number.
@@ -83,24 +87,21 @@ FacturaE:
 - Add them all before signing, and run VERI\*FACTU or TicketBAI first: the QR
   comes from their stamp.
 - Each addon has its own regime key and correction type, so set them in both.
+- Used goods and travel agencies need `key: exempt` here, which VERI\*FACTU and the
+  SII send as exempt (`E1`), while the AEAT expects `S1` there.
 
 ## Limitations
 
 ### Not supported from Annex I
 
 - `BG-17`: the bank accounts after the first.
-- `BT-21`: the subject code of a note.
-- `BT-118`, `BT-151`: the VAT categories `N` (equivalence surcharge), `D`, and `F`
-  (margin schemes), IGIC categories other than `L`, and IPSI categories other than
-  `M`.
 - `BT-160`: the label of an item attribute, on export. It becomes `INFO`, or `RCAT` for
   a cadastral reference.
 - `BT-161`: a second regime key on a line, such as rental of business premises
-  (`11`) with cash basis (`07`). On import the first one is kept.
+  (`11`) with cash basis (`07`). On import the first one is kept, and the category
+  can change with it (`D` with `09` and then `05` is read as `E`).
 - `BT-166`: the issue time. It is not exported, and it is imported without its time
   zone, until gobl#1060.
-- `BT-167`: the exchange rate to EUR of an invoice in another currency.
-- `BT-194`, `BT-195`: the exemption reason of a line.
 - `BT-ES-10`, `BT-ES-15`: expenses paid for the buyer (`SUPL`) and amounts returned
   (`MINO`), until gobl#1059. On import they are only part of the amount due.
 - `BT-ES-11` to `BT-ES-14`: taxes collected for a third party (`IEDMT`, `OTROS`). On
@@ -140,6 +141,7 @@ Importing does not validate the invoice, but declares the addon on it, so `Valid
 runs these rules. These values are lost or change:
 
 - `BT-10`: the buyer references after the first.
+- `BT-21`: the `cash-basis` tag and its tax note, which come back only as a note.
 - `BT-90`: the SEPA creditor, which becomes an identity of the supplier.
 - `BT-123`: the descriptions of the correction type and mode.
 - `BT-125`: embedded files, which `convert.Import` returns in `Attachments`.
