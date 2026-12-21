@@ -1,0 +1,50 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0011-7000-8000-000000000011"
+currency: "EUR"
+issue_date: "2026-11-15"
+op_date: "2026-11-10"
+series: "F2026"
+code: "0011"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 1
+    item:
+      name: "Suscripción anual de software"
+      price: "100.00"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+
+payment:
+  advances:
+    - date: "2026-11-15"
+      key: "credit-transfer"
+      description: "Pago recibido por transferencia"
+      amount: "121.00"
