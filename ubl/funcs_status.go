@@ -252,14 +252,20 @@ func exportStatusRejection(line *bill.StatusLine, resp *goblubl.Response) {
 }
 
 // importStatusRejection reads the rejection type from the condition code
-// (BR-RECHAZO-4).
+// (BR-RECHAZO-4), or from the status reason in the answer to a query.
 func importStatusRejection(resp *goblubl.Response, line *bill.StatusLine) error {
 	for _, s := range resp.Status {
-		if s == nil || s.ConditionCode == nil {
+		if s == nil {
 			continue
 		}
-		if err := setStatusExt(line, addon.ExtKeyStatusRejection, s.ConditionCode.Value); err != nil {
-			return err
+		codes := s.StatusReason
+		if s.ConditionCode != nil {
+			codes = append(codes, s.ConditionCode.Value)
+		}
+		for _, code := range codes {
+			if err := setStatusExt(line, addon.ExtKeyStatusRejection, code); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

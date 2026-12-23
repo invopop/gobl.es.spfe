@@ -65,6 +65,10 @@ Status messages have no `cbc:CustomizationID` to detect them by, and `convert.Im
 reads them as plain UBL, without their SPFE terms. Import them with gobl.ubl and the
 same option.
 
+The AEAT answers with a UBL `DocumentStatus`, which `ubl.DecodeDocumentStatus` from
+gobl.ubl reads. `ImportDocumentStatus` of this module converts the statuses in the
+answer to a query. When it cannot read some of them, it returns the rest with the error.
+
 ## Extensions
 
 | Key | Description |
@@ -188,6 +192,10 @@ The supplier of a status message is the issuer of its invoices, and its sender a
 receiver are not read. A message about invoices of several issuers is refused, as a
 status has only one supplier.
 
+The answer to a query does not have the issuer name, the due date of a collection, or
+the description of a rejection. Its statuses are not valid until the supplier has a
+name.
+
 ## Development
 
 ```sh
@@ -199,8 +207,7 @@ Regenerate the expected files after intentional changes:
 
 ```sh
 go test . -run TestExamples -update
-go test ./ubl -run TestConvert -update
-go test ./ubl -run TestParse -update
+go test ./ubl -update
 ```
 
 ## Sources

@@ -1,0 +1,135 @@
+[
+	{
+		"$schema": "https://gobl.org/draft-0/envelope",
+		"head": {
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"dig": {
+				"alg": "sha256",
+				"val": "45df9ac37eab31adaaa315977c74f3ed7332bb47554ca3020024edb477e43a99"
+			}
+		},
+		"doc": {
+			"$schema": "https://gobl.org/draft-0/bill/status",
+			"$regime": "ES",
+			"$addons": [
+				"eu-en16931-v2017",
+				"es-spfe-v1"
+			],
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"type": "response",
+			"issue_date": "2026-12-28",
+			"code": "QUERYBYID-20261228",
+			"supplier": {
+				"tax_id": {
+					"country": "ES",
+					"code": "99999910G"
+				}
+			},
+			"lines": [
+				{
+					"index": 1,
+					"key": "paid",
+					"date": "2026-12-28",
+					"doc": {
+						"issue_date": "2026-12-28",
+						"code": "F2026-0002"
+					},
+					"ext": {
+						"es-spfe-status": "PAYMENT"
+					},
+					"complements": [
+						{
+							"$schema": "https://spfe.gobl.org/v1/status-dates",
+							"due_date": "2027-01-27"
+						}
+					]
+				}
+			]
+		}
+	},
+	{
+		"$schema": "https://gobl.org/draft-0/envelope",
+		"head": {
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"dig": {
+				"alg": "sha256",
+				"val": "0115b2aa92127c66eb171739155f35e3a93d8d7fd60407538cf3952e174fd7ba"
+			}
+		},
+		"doc": {
+			"$schema": "https://gobl.org/draft-0/bill/status",
+			"$regime": "ES",
+			"$addons": [
+				"eu-en16931-v2017",
+				"es-spfe-v1"
+			],
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"type": "response",
+			"issue_date": "2026-12-28",
+			"code": "QUERYBYID-20261228",
+			"supplier": {
+				"tax_id": {
+					"country": "ES",
+					"code": "99999910G"
+				}
+			},
+			"lines": [
+				{
+					"index": 1,
+					"key": "rejected",
+					"date": "2026-12-28",
+					"doc": {
+						"issue_date": "2026-12-28",
+						"code": "F2026-0003"
+					},
+					"ext": {
+						"es-spfe-status": "REJECTION",
+						"es-spfe-status-rejection": "02"
+					}
+				}
+			]
+		}
+	},
+	{
+		"$schema": "https://gobl.org/draft-0/envelope",
+		"head": {
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"dig": {
+				"alg": "sha256",
+				"val": "3436740791278888bd176c88f236046bccad33a940bdc7e4afa58b36d3e7371e"
+			}
+		},
+		"doc": {
+			"$schema": "https://gobl.org/draft-0/bill/status",
+			"$regime": "ES",
+			"$addons": [
+				"eu-en16931-v2017",
+				"es-spfe-v1"
+			],
+			"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+			"type": "update",
+			"issue_date": "2026-12-28",
+			"code": "QUERYBYID-20261228",
+			"supplier": {
+				"tax_id": {
+					"country": "ES",
+					"code": "99999910G"
+				}
+			},
+			"lines": [
+				{
+					"index": 1,
+					"key": "paid",
+					"date": "2026-12-28",
+					"doc": {
+						"issue_date": "2026-12-28",
+						"code": "F2026-0003"
+					},
+					"ext": {
+						"es-spfe-status": "SETTLEMENT"
+					}
+				}
+			]
+		}
+	}
+]
