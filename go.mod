@@ -4,7 +4,7 @@ go 1.26.1
 
 require (
 	github.com/invopop/gobl v0.513.0
-	github.com/invopop/gobl.ubl v0.107.1-0.20261228183102-f05638ed001b
+	github.com/invopop/gobl.ubl v0.107.1-0.20261230090931-75fbf2209bf9
 	github.com/lestrrat-go/helium v0.11.0
 	github.com/stretchr/testify v1.12.1
 )

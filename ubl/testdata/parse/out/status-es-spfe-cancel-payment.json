@@ -1,0 +1,42 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "691f5ffeaefc71e0c32e1da9979273c8d4816fd09ce7d00ae08b2a87d87afb7c"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/status",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "response",
+		"issue_date": "2026-12-20",
+		"code": "CANCELS-20261220-0001",
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			}
+		},
+		"lines": [
+			{
+				"index": 1,
+				"key": "other",
+				"doc": {
+					"issue_date": "2026-11-15",
+					"code": "F2026-0001"
+				},
+				"ext": {
+					"es-spfe-status": "CANCELPAYMENT"
+				}
+			}
+		]
+	}
+}

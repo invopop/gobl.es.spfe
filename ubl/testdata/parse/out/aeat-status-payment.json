@@ -1,0 +1,49 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "4fed952dc0a22efb6fdc50ebd0f0a466825843707e8c89d0fba36f6cbbd5a6cb"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/status",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "response",
+		"issue_date": "2026-10-16",
+		"code": "PAYMENTS-20250213-0001",
+		"supplier": {
+			"name": "aaaa",
+			"tax_id": {
+				"country": "ES",
+				"code": "XXXX"
+			}
+		},
+		"lines": [
+			{
+				"index": 1,
+				"key": "paid",
+				"date": "2026-10-16",
+				"doc": {
+					"issue_date": "2026-10-05",
+					"code": "A01"
+				},
+				"ext": {
+					"es-spfe-status": "PAYMENT"
+				},
+				"complements": [
+					{
+						"$schema": "https://spfe.gobl.org/v1/status-dates",
+						"due_date": "2026-10-20"
+					}
+				]
+			}
+		]
+	}
+}

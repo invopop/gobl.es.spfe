@@ -1,0 +1,45 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "4ea32deb8cc8632efc5fb4f705503d382fd76176a12261ef23d22240e74abfaa"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/status",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "response",
+		"issue_date": "2026-11-20",
+		"code": "REJECTIONS-20261120-0001",
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			}
+		},
+		"lines": [
+			{
+				"index": 1,
+				"key": "rejected",
+				"date": "2026-11-20",
+				"doc": {
+					"issue_date": "2026-11-15",
+					"code": "F2026-0001"
+				},
+				"description": "Mercancía recibida en mal estado",
+				"ext": {
+					"es-spfe-status": "REJECTION",
+					"es-spfe-status-rejection": "01"
+				}
+			}
+		]
+	}
+}

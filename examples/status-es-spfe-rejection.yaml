@@ -1,0 +1,33 @@
+$schema: "https://gobl.org/draft-0/bill/status"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0101-7000-8000-000000000002"
+issue_date: "2026-11-20"
+series: "REJECTIONS-20261120"
+code: "0001"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+
+lines:
+  - date: "2026-11-20"
+    doc:
+      series: "F2026"
+      code: "0001"
+      issue_date: "2026-11-15"
+    ext:
+      es-spfe-status: "REJECTION"
+      es-spfe-status-rejection: "01"
+    reasons:
+      - key: "quality"
+        description: "Mercancía recibida en mal estado"

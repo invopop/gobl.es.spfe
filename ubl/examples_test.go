@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -28,30 +29,43 @@ const staticUUID uuid.UUID = "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2"
 
 var updateOut = flag.Bool("update", false, "Update the golden files in testdata")
 
-// loadSchema compiles the UBL 2.5 invoice schema once for all the tests. The
-// compiler does not leave the folder of a schema, so it starts in the parent one.
-var loadSchema = sync.OnceValues(func() (*xsd.Schema, error) {
-	dir := filepath.Join("testdata", "schema")
-	data, err := os.ReadFile(filepath.Join(dir, "maindoc", "UBL-Invoice-2.5.xsd"))
-	if err != nil {
-		return nil, err
-	}
-	ctx := context.Background()
-	doc, err := helium.NewParser().Parse(ctx, bytes.ReplaceAll(data, []byte("../common/"), []byte("common/")))
-	if err != nil {
-		return nil, err
-	}
-	return xsd.NewCompiler().BaseDir(dir).FS(helium.PermissiveFS()).Compile(ctx, doc)
-})
+// schemas has the UBL 2.5 schema of each document, by its root element.
+var schemas = map[string]func() (*xsd.Schema, error){
+	"Invoice":             schemaLoader("UBL-Invoice-2.5.xsd"),
+	"ApplicationResponse": schemaLoader("UBL-ApplicationResponse-2.5.xsd"),
+}
 
-// validateSchema checks the XML against the UBL 2.5 invoice schema.
+// schemaLoader compiles a schema once for all the tests. The compiler does not
+// leave the folder of a schema, so it starts in the parent one.
+func schemaLoader(file string) func() (*xsd.Schema, error) {
+	return sync.OnceValues(func() (*xsd.Schema, error) {
+		dir := filepath.Join("testdata", "schema")
+		data, err := os.ReadFile(filepath.Join(dir, "maindoc", file))
+		if err != nil {
+			return nil, err
+		}
+		ctx := context.Background()
+		doc, err := helium.NewParser().Parse(ctx, bytes.ReplaceAll(data, []byte("../common/"), []byte("common/")))
+		if err != nil {
+			return nil, err
+		}
+		return xsd.NewCompiler().BaseDir(dir).FS(helium.PermissiveFS()).Compile(ctx, doc)
+	})
+}
+
+// validateSchema checks the XML against the UBL 2.5 schema of its document.
 func validateSchema(data []byte) error {
-	schema, err := loadSchema()
+	ctx := context.Background()
+	doc, err := helium.NewParser().Parse(ctx, data)
 	if err != nil {
 		return err
 	}
-	ctx := context.Background()
-	doc, err := helium.NewParser().Parse(ctx, data)
+	root := doc.DocumentElement().LocalName()
+	load, ok := schemas[root]
+	if !ok {
+		return fmt.Errorf("no schema for %s", root)
+	}
+	schema, err := load()
 	if err != nil {
 		return err
 	}
@@ -71,7 +85,7 @@ func TestConvertExamples(t *testing.T) {
 		name := filepath.Base(file)
 		t.Run(name, func(t *testing.T) {
 			env := loadExampleEnvelope(t, file)
-			doc, err := goblubl.ExportInvoice(env, goblubl.WithFormat(spfeubl.Format))
+			doc, err := goblubl.Export(env, goblubl.WithFormat(spfeubl.Format))
 			require.NoError(t, err)
 			data, err := goblubl.Encode(doc)
 			require.NoError(t, err)
@@ -113,8 +127,11 @@ func TestParseExamples(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			env := parseUBLFile(t, file)
 			env.Head.UUID = staticUUID
-			if inv, ok := env.Extract().(*bill.Invoice); ok {
-				inv.UUID = staticUUID
+			switch doc := env.Extract().(type) {
+			case *bill.Invoice:
+				doc.UUID = staticUUID
+			case *bill.Status:
+				doc.UUID = staticUUID
 			}
 			require.NoError(t, env.Calculate())
 
@@ -157,7 +174,7 @@ func TestRoundTripExamples(t *testing.T) {
 			})
 
 			t.Run("round-trip", func(t *testing.T) {
-				doc, err := goblubl.ExportInvoice(env, goblubl.WithFormat(spfeubl.Format))
+				doc, err := goblubl.Export(env, goblubl.WithFormat(spfeubl.Format))
 				require.NoError(t, err)
 				got, err := goblubl.Encode(doc)
 				require.NoError(t, err)
@@ -197,7 +214,12 @@ func parseUBLFile(t *testing.T, path string) *gobl.Envelope {
 	require.NoError(t, err)
 	doc, err := goblubl.Decode(raw)
 	require.NoError(t, err)
-	env, err := goblubl.Import(doc)
+	var opts []goblubl.Option
+	if _, ok := doc.(*goblubl.ApplicationResponse); ok {
+		// Status messages are not detected.
+		opts = append(opts, goblubl.WithFormat(spfeubl.Format))
+	}
+	env, err := goblubl.Import(doc, opts...)
 	require.NoError(t, err)
 	return env
 }
