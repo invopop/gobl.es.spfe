@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApplicationResponse xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2">
+  <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+  <cbc:ID>CANCEL-20261120-0001</cbc:ID>
+  <cbc:IssueDate>2026-11-20</cbc:IssueDate>
+  <cac:SenderParty></cac:SenderParty>
+  <cac:ReceiverParty></cac:ReceiverParty>
+  <cac:DocumentResponse>
+    <cac:Response>
+      <cbc:ResponseCode>CANCELINVOICE</cbc:ResponseCode>
+      <cbc:EffectiveDate>2026-11-20</cbc:EffectiveDate>
+    </cac:Response>
+    <cac:DocumentReference>
+      <cbc:ID>F2026-0001</cbc:ID>
+      <cbc:IssueDate>2026-11-15</cbc:IssueDate>
+      <cbc:DocumentType>Invoice</cbc:DocumentType>
+      <cac:IssuerParty>
+        <cac:PartyTaxScheme>
+          <cbc:CompanyID schemeID="FC">B98602642</cbc:CompanyID>
+          <cac:TaxScheme>
+            <cbc:ID>LOC</cbc:ID>
+          </cac:TaxScheme>
+        </cac:PartyTaxScheme>
+        <cac:PartyLegalEntity>
+          <cbc:RegistrationName>Proveedor Ejemplo S.L.</cbc:RegistrationName>
+        </cac:PartyLegalEntity>
+      </cac:IssuerParty>
+    </cac:DocumentReference>
+  </cac:DocumentResponse>
+</ApplicationResponse>

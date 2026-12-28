@@ -69,6 +69,9 @@ The AEAT answers with a UBL `DocumentStatus`, which `ubl.DecodeDocumentStatus` f
 gobl.ubl reads. `ImportDocumentStatus` of this module converts the statuses in the
 answer to a query. When it cannot read some of them, it returns the rest with the error.
 
+`CancelInvoice` of this module builds the message that cancels an invoice in the SPFE,
+or its faithful copy, from the invoice.
+
 ## Extensions
 
 | Key | Description |
