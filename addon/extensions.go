@@ -11,12 +11,15 @@ import (
 
 // Extension keys for the Spanish SPFE addon.
 const (
-	ExtKeyCorrectionType cbc.Key = "es-spfe-correction-type"
-	ExtKeyCorrectionMode cbc.Key = "es-spfe-correction-mode"
-	ExtKeyRegime         cbc.Key = "es-spfe-regime"
-	ExtKeyWithholding    cbc.Key = "es-spfe-withholding"
-	ExtKeyProperty       cbc.Key = "es-spfe-property"
-	ExtKeyTaxType        cbc.Key = "es-spfe-tax-type"
+	ExtKeyCorrectionType  cbc.Key = "es-spfe-correction-type"
+	ExtKeyCorrectionMode  cbc.Key = "es-spfe-correction-mode"
+	ExtKeyRegime          cbc.Key = "es-spfe-regime"
+	ExtKeyWithholding     cbc.Key = "es-spfe-withholding"
+	ExtKeyProperty        cbc.Key = "es-spfe-property"
+	ExtKeyTaxType         cbc.Key = "es-spfe-tax-type"
+	ExtKeyStatus          cbc.Key = "es-spfe-status"
+	ExtKeyStatusIndicator cbc.Key = "es-spfe-status-indicator"
+	ExtKeyStatusRejection cbc.Key = "es-spfe-status-rejection"
 )
 
 // Corrective invoice type codes (Annex I, list L2.A).
@@ -92,11 +95,70 @@ const (
 	TaxTypeResto                cbc.Code = "RESTO"
 )
 
+// Status message codes (Annex II).
+const (
+	StatusPayment          cbc.Code = "PAYMENT"
+	StatusRejection        cbc.Code = "REJECTION"
+	StatusSettlement       cbc.Code = "SETTLEMENT"
+	StatusDefault          cbc.Code = "DEFAULT"
+	StatusCancelPayment    cbc.Code = "CANCELPAYMENT"
+	StatusCancelRejection  cbc.Code = "CANCELREJECTION"
+	StatusCancelSettlement cbc.Code = "CANCELSETTLEMENT"
+	StatusCancelDefault    cbc.Code = "CANCELDEFAULT"
+)
+
+// statusCodesResponse lists the status message codes of the recipient.
+var statusCodesResponse = []cbc.Code{
+	StatusPayment,
+	StatusRejection,
+	StatusCancelPayment,
+	StatusCancelRejection,
+}
+
+// statusCodesUpdate lists the status message codes of the issuer.
+var statusCodesUpdate = []cbc.Code{
+	StatusSettlement,
+	StatusDefault,
+	StatusCancelSettlement,
+	StatusCancelDefault,
+}
+
+// statusCodesCancel lists the status message codes that cancel another one.
+var statusCodesCancel = []cbc.Code{
+	StatusCancelPayment,
+	StatusCancelRejection,
+	StatusCancelSettlement,
+	StatusCancelDefault,
+}
+
+// Status indicator codes of a payment or collection (Annex II).
+const (
+	StatusIndicatorCorrected cbc.Code = "CorrectedInvoice"
+	StatusIndicatorNegative  cbc.Code = "NegativeAmountInvoice"
+	StatusIndicatorFinancing cbc.Code = "FinancingArrangement"
+)
+
+// Rejection type codes (Annex II, list L1).
+const (
+	StatusRejectionCommercial cbc.Code = "01"
+	StatusRejectionPrivateUse cbc.Code = "02"
+)
+
 var sourceAnnexI = []*cbc.Source{
 	{
 		Title: i18n.String{
 			i18n.EN: "Orden HAC/1028/2026, Annex I",
 			i18n.ES: "Orden HAC/1028/2026, Anexo I",
+		},
+		URL: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587",
+	},
+}
+
+var sourceAnnexII = []*cbc.Source{
+	{
+		Title: i18n.String{
+			i18n.EN: "Orden HAC/1028/2026, Annex II",
+			i18n.ES: "Orden HAC/1028/2026, Anexo II",
 		},
 		URL: "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587",
 	},
@@ -670,6 +732,220 @@ var extensions = []*cbc.Definition{
 				Name: i18n.String{
 					i18n.EN: "Other charges at line or document level",
 					i18n.ES: "Otros cargos a nivel de línea o documento",
+				},
+			},
+		},
+	},
+	{
+		Key: ExtKeyStatus,
+		Name: i18n.String{
+			i18n.EN: "SPFE: Status",
+			i18n.ES: "SPFE: Estado",
+		},
+		Usage: &cbc.Usage{
+			Keys:    []cbc.Key{V1},
+			Schemas: []string{bill.ShortSchemaStatusLine},
+		},
+		Sources: sourceAnnexII,
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Status message code (Annex II). Required on every status line, with no
+				default. The status type and the line key are always set from it.
+			`),
+			i18n.ES: here.Doc(`
+				Código de mensaje de estado (Anexo II). Obligatorio en cada línea de
+				estado, sin valor por defecto. El tipo de estado y la clave de la línea
+				se asignan siempre a partir de él.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: StatusPayment,
+				Name: i18n.String{
+					i18n.EN: "Payment",
+					i18n.ES: "Pago",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The recipient paid the whole invoice.",
+					i18n.ES: "El destinatario ha pagado la factura completa.",
+				},
+			},
+			{
+				Code: StatusRejection,
+				Name: i18n.String{
+					i18n.EN: "Rejection",
+					i18n.ES: "Rechazo",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The recipient rejects the invoice.",
+					i18n.ES: "El destinatario rechaza la factura.",
+				},
+			},
+			{
+				Code: StatusSettlement,
+				Name: i18n.String{
+					i18n.EN: "Collection",
+					i18n.ES: "Cobro",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The issuer collected the whole invoice.",
+					i18n.ES: "El emisor ha cobrado la factura completa.",
+				},
+			},
+			{
+				Code: StatusDefault,
+				Name: i18n.String{
+					i18n.EN: "Non-payment",
+					i18n.ES: "Impago",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The issuer reports that the invoice was not paid.",
+					i18n.ES: "El emisor comunica que la factura no se ha pagado.",
+				},
+			},
+			{
+				Code: StatusCancelPayment,
+				Name: i18n.String{
+					i18n.EN: "Payment cancellation",
+					i18n.ES: "Anulación del pago",
+				},
+				Desc: i18n.String{
+					i18n.EN: "Cancels a payment that the recipient reported before.",
+					i18n.ES: "Anula un pago que el destinatario comunicó antes.",
+				},
+			},
+			{
+				Code: StatusCancelRejection,
+				Name: i18n.String{
+					i18n.EN: "Rejection cancellation",
+					i18n.ES: "Anulación del rechazo",
+				},
+				Desc: i18n.String{
+					i18n.EN: "Cancels a rejection that the recipient reported before.",
+					i18n.ES: "Anula un rechazo que el destinatario comunicó antes.",
+				},
+			},
+			{
+				Code: StatusCancelSettlement,
+				Name: i18n.String{
+					i18n.EN: "Collection cancellation",
+					i18n.ES: "Anulación del cobro",
+				},
+				Desc: i18n.String{
+					i18n.EN: "Cancels a collection that the issuer reported before.",
+					i18n.ES: "Anula un cobro que el emisor comunicó antes.",
+				},
+			},
+			{
+				Code: StatusCancelDefault,
+				Name: i18n.String{
+					i18n.EN: "Non-payment cancellation",
+					i18n.ES: "Anulación del impago",
+				},
+				Desc: i18n.String{
+					i18n.EN: "Cancels a non-payment that the issuer reported before.",
+					i18n.ES: "Anula un impago que el emisor comunicó antes.",
+				},
+			},
+		},
+	},
+	{
+		Key: ExtKeyStatusIndicator,
+		Name: i18n.String{
+			i18n.EN: "SPFE: Status Indicator",
+			i18n.ES: "SPFE: Indicador del Estado",
+		},
+		Usage: &cbc.Usage{
+			Keys:    []cbc.Key{V1},
+			Schemas: []string{bill.ShortSchemaStatusLine},
+		},
+		Sources: sourceAnnexII,
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Indicator code of a payment (~CorrectedInvoice~ or
+				~NegativeAmountInvoice~) or of a collection (~FinancingArrangement~)
+				(Annex II). It has no default.
+			`),
+			i18n.ES: here.Doc(`
+				Código de indicador de un pago (~CorrectedInvoice~ o
+				~NegativeAmountInvoice~) o de un cobro (~FinancingArrangement~)
+				(Anexo II). No tiene valor por defecto.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: StatusIndicatorCorrected,
+				Name: i18n.String{
+					i18n.EN: "Corrected invoice",
+					i18n.ES: "Factura rectificada",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The invoice was corrected before its payment is reported. Not for an invoice with type 384 or 471 (BR-PAGO-5).",
+					i18n.ES: "La factura ha sido rectificada antes de informar de su pago. No se admite en una factura de tipo 384 o 471 (BR-PAGO-5).",
+				},
+			},
+			{
+				Code: StatusIndicatorNegative,
+				Name: i18n.String{
+					i18n.EN: "Corrective invoice",
+					i18n.ES: "Factura rectificativa",
+				},
+				Desc: i18n.String{
+					i18n.EN: "Corrective invoice that has no payment of its own. Only for an invoice with type 384 or 471 (BR-PAGO-6).",
+					i18n.ES: "Factura rectificativa sin pago asociado. Solo se admite en una factura de tipo 384 o 471 (BR-PAGO-6).",
+				},
+			},
+			{
+				Code: StatusIndicatorFinancing,
+				Name: i18n.String{
+					i18n.EN: "Financing arrangement",
+					i18n.ES: "Mecanismo de financiación",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The collection was made through a financing arrangement of the issuer.",
+					i18n.ES: "El cobro se ha producido a través de un mecanismo de financiación concertado por el emisor.",
+				},
+			},
+		},
+	},
+	{
+		Key: ExtKeyStatusRejection,
+		Name: i18n.String{
+			i18n.EN: "SPFE: Rejection Type",
+			i18n.ES: "SPFE: Tipo de Rechazo",
+		},
+		Usage: &cbc.Usage{
+			Keys:    []cbc.Key{V1},
+			Schemas: []string{bill.ShortSchemaStatusLine},
+		},
+		Sources: sourceAnnexII,
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				Rejection type code (Annex II, list L1). Required on every ~rejected~
+				status line, with no default.
+			`),
+			i18n.ES: here.Doc(`
+				Código de tipo de rechazo (Anexo II, lista L1). Obligatorio en cada línea
+				de estado ~rejected~, sin valor por defecto.
+			`),
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: StatusRejectionCommercial,
+				Name: i18n.String{
+					i18n.EN: "Commercial rejection",
+					i18n.ES: "Rechazo comercial",
+				},
+			},
+			{
+				Code: StatusRejectionPrivateUse,
+				Name: i18n.String{
+					i18n.EN: "Private use",
+					i18n.ES: "Consumo particular",
+				},
+				Desc: i18n.String{
+					i18n.EN: "The invoice is for private consumption or not related to the business activity.",
+					i18n.ES: "La factura es de un consumo particular o no está afecta a la actividad.",
 				},
 			},
 		},

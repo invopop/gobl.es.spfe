@@ -18,9 +18,9 @@ AEAT is not part of it.
 
 ## Layout
 
-- `addon/` — the GOBL addon (`es-spfe-v1`): extensions, normalizers, scenarios,
-  and validation rules of Orden HAC/1028/2026, Annex I, on top of
-  `eu-en16931-v2017`.
+- `addon/` — the GOBL addon (`es-spfe-v1`): extensions, complements, normalizers,
+  scenarios, and validation rules of Orden HAC/1028/2026, Annexes I and II, on top
+  of `eu-en16931-v2017`.
 - `ubl/` — the SPFE UBL formats, built on the base import and export of
   [gobl.ubl](https://github.com/invopop/gobl.ubl): the original invoice
   (`ubl+es-spfe-v1`), and the faithful copy of an invoice exchanged outside the
@@ -71,6 +71,9 @@ Use `spfe.KeyFaithful` for a faithful copy. With gobl.ubl directly, pass
 | `es-spfe-withholding` | Type of an IRPF or IRNR withholding (list L5), always required. `01` when missing with the rates `pro` and `pro-start`. |
 | `es-spfe-property` | Situation of a leased property (list L6), on the item attribute with its cadastral reference. |
 | `es-spfe-tax-type` | Tax other than VAT that a charge stands for (list L9). `RESTO` when missing on a line charge. |
+| `es-spfe-status` | Status message about an invoice (Annex II), always required on a status line. The status type and the line key are always set from it: `PAYMENT` (`response`, `paid`), `REJECTION` (`response`, `rejected`), `SETTLEMENT` (`update`, `paid`), `DEFAULT` for a non-payment (`update`, `other`), and the codes that cancel a message, such as `CANCELPAYMENT` (`other`, with the type of that message). |
+| `es-spfe-status-indicator` | Indicator of a payment or collection (Annex II). `CorrectedInvoice` for the payment of an invoice that was corrected before, `NegativeAmountInvoice` for that of a corrective invoice, and `FinancingArrangement` for a collection through a financing arrangement. Never set by default. |
+| `es-spfe-status-rejection` | Type of a rejection (Annex II, list L1). Never set by default. |
 
 Exempt and not-subject taxes, and travel agencies, need a `cef-vatex` code, as the AEAT
 refuses a text alone. When missing, reverse charge gets `VATEX-EU-AE` and used goods
@@ -78,6 +81,14 @@ refuses a text alone. When missing, reverse charge gets `VATEX-EU-AE` and used g
 
 Spanish tax IDs are written as NIFs. Set `tax_id.scheme: VAT` to write one as a VAT
 number.
+
+The supplier of a status is always the issuer of the invoice, and the line date of a
+non-payment is the date it was due. A payment also needs the due date of the invoice,
+optional on a collection, in a complement of the line:
+
+```json
+{ "$schema": "https://spfe.gobl.org/v1/status-dates", "due_date": "2026-12-20" }
+```
 
 ## With another Spanish addon
 
@@ -180,7 +191,7 @@ go test ./ubl -run TestParse -update
 
 - [Ley 18/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-15818), art. 12
 - [Real Decreto 238/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7295)
-- [Orden HAC/1028/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587), Annex I
+- [Orden HAC/1028/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587), Annexes I and II
 - [AEAT: Factura electrónica (SPFE)](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica.html), technical information
 - UNE-EN 16931-1:2026
 

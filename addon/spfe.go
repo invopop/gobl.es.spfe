@@ -1,6 +1,7 @@
 // Package addon implements the Spanish B2B e-invoicing addon (es-spfe-v1)
-// for GOBL: the extensions, normalizers, scenarios and validation rules
-// required by Orden HAC/1028/2026 (Annex I) and the AEAT SPFE rule set.
+// for GOBL: the extensions, complements, normalizers, scenarios and
+// validation rules required by Orden HAC/1028/2026 (Annexes I and II) and the
+// AEAT SPFE rule sets.
 package addon
 
 import (
@@ -38,6 +39,8 @@ func init() {
 		billChargeRules(),
 		billLineDiscountRules(),
 		billLineChargeRules(),
+		billStatusRules(),
+		billStatusLineRules(),
 		orgAttributeRules(),
 		taxComboRules(),
 	)
@@ -45,6 +48,7 @@ func init() {
 		is.InContext(tax.AddonIn(V1)),
 		norm.For(normalizeInvoice),
 		norm.For(normalizeLineCharge),
+		norm.For(normalizeStatus),
 		norm.For(normalizeAttribute),
 		norm.For(normalizeTaxCombo),
 		norm.For(normalizeTaxNote),
@@ -67,14 +71,14 @@ func newAddon() *tax.AddonDef {
 				Support for Spanish B2B electronic invoicing under Ley 18/2022
 				("Crea y Crece") and the AEAT public solution (SPFE, Solución
 				Pública de Facturación Electrónica), implementing the terms,
-				code lists and rules of Orden HAC/1028/2026 (Annex I).
+				code lists and rules of Orden HAC/1028/2026 (Annexes I and II).
 			`),
 			i18n.ES: here.Doc(`
 				Soporte para la facturación electrónica B2B en España conforme
 				a la Ley 18/2022 («Crea y Crece») y la Solución Pública de
 				Facturación Electrónica (SPFE) de la AEAT, aplicando los
 				términos, listas de códigos y reglas de la Orden HAC/1028/2026
-				(Anexo I).
+				(Anexos I y II).
 			`),
 		},
 		Sources: []*cbc.Source{
