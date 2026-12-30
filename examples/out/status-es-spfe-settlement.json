@@ -1,0 +1,59 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "e233114b2bd73f2274af1951376bdd2a01d4e7da4f67a7d13be01e13e1976ce8"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/status",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0101-7000-8000-000000000003",
+		"type": "update",
+		"issue_date": "2026-12-15",
+		"series": "SETTLEMENTS-20261215",
+		"code": "0001",
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			}
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			}
+		},
+		"lines": [
+			{
+				"index": 1,
+				"key": "paid",
+				"date": "2026-12-15",
+				"doc": {
+					"issue_date": "2026-11-15",
+					"series": "F2026",
+					"code": "0001"
+				},
+				"ext": {
+					"es-spfe-status": "SETTLEMENT",
+					"es-spfe-status-indicator": "FinancingArrangement"
+				},
+				"complements": [
+					{
+						"$schema": "https://spfe.gobl.org/v1/status-dates",
+						"due_date": "2026-12-20"
+					}
+				]
+			}
+		]
+	}
+}

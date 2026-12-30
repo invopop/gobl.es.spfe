@@ -13,18 +13,18 @@ Released under the Apache 2.0 [LICENSE](LICENSE), Copyright 2026 [Invopop S.L.](
 Spain makes electronic invoices mandatory between companies and professionals
 (Ley 18/2022, "Crea y Crece"). The tax agency (AEAT) runs the public solution,
 the SPFE, which takes UBL 2.5 invoices based on EN 16931-1:2026 with Spanish
-terms and rules. This module writes and reads those invoices. Sending them to the
-AEAT is not part of it.
+terms and rules. This module writes and reads those invoices and their status
+messages. Sending them to the AEAT is not part of it.
 
 ## Layout
 
-- `addon/` — the GOBL addon (`es-spfe-v1`): extensions, normalizers, scenarios,
-  and validation rules of Orden HAC/1028/2026, Annex I, on top of
-  `eu-en16931-v2017`.
+- `addon/` — the GOBL addon (`es-spfe-v1`): extensions, complements, normalizers,
+  scenarios, and validation rules of Orden HAC/1028/2026, Annexes I and II, on top
+  of `eu-en16931-v2017`.
 - `ubl/` — the SPFE UBL formats, built on the base import and export of
-  [gobl.ubl](https://github.com/invopop/gobl.ubl): the original invoice
-  (`ubl+es-spfe-v1`), and the faithful copy of an invoice exchanged outside the
-  SPFE (`ubl+es-spfe-v1+faithful`, export only).
+  [gobl.ubl](https://github.com/invopop/gobl.ubl): the original invoice and the
+  status messages (`ubl+es-spfe-v1`), and the faithful copy of an invoice exchanged
+  outside the SPFE (`ubl+es-spfe-v1+faithful`, export only).
 - the module root is reserved for other SPFE tooling built on top of them.
 
 ## Usage
@@ -61,6 +61,17 @@ in, err := convert.Import(data)           // GOBL envelope in in.Envelope
 Use `spfe.KeyFaithful` for a faithful copy. With gobl.ubl directly, pass
 `ubl.WithFormat(spfe.Format)` to `ubl.Export`, as it writes plain EN 16931 without it.
 
+Status messages have no `cbc:CustomizationID` to detect them by, and `convert.Import`
+reads them as plain UBL, without their SPFE terms. Import them with gobl.ubl and the
+same option.
+
+The AEAT answers with a UBL `DocumentStatus`, which `ubl.DecodeDocumentStatus` from
+gobl.ubl reads. `ImportDocumentStatus` of this module converts the statuses in the
+answer to a query. When it cannot read some of them, it returns the rest with the error.
+
+`CancelInvoice` of this module builds the message that cancels an invoice in the SPFE,
+or its faithful copy, from the invoice.
+
 ## Extensions
 
 | Key | Description |
@@ -71,6 +82,9 @@ Use `spfe.KeyFaithful` for a faithful copy. With gobl.ubl directly, pass
 | `es-spfe-withholding` | Type of an IRPF or IRNR withholding (list L5), always required. `01` when missing with the rates `pro` and `pro-start`. |
 | `es-spfe-property` | Situation of a leased property (list L6), on the item attribute with its cadastral reference. |
 | `es-spfe-tax-type` | Tax other than VAT that a charge stands for (list L9). `RESTO` when missing on a line charge. |
+| `es-spfe-status` | Status message about an invoice (Annex II), always required on a status line. The status type and the line key are always set from it: `PAYMENT` (`response`, `paid`), `REJECTION` (`response`, `rejected`), `SETTLEMENT` (`update`, `paid`), `DEFAULT` for a non-payment (`update`, `other`), and the codes that cancel a message, such as `CANCELPAYMENT` (`other`, with the type of that message). |
+| `es-spfe-status-indicator` | Indicator of a payment or collection (Annex II). `CorrectedInvoice` for the payment of an invoice that was corrected before, `NegativeAmountInvoice` for that of a corrective invoice, and `FinancingArrangement` for a collection through a financing arrangement. Never set by default. |
+| `es-spfe-status-rejection` | Type of a rejection (Annex II, list L1). Never set by default. |
 
 Exempt and not-subject taxes, and travel agencies, need a `cef-vatex` code, as the AEAT
 refuses a text alone. When missing, reverse charge gets `VATEX-EU-AE` and used goods
@@ -78,6 +92,14 @@ refuses a text alone. When missing, reverse charge gets `VATEX-EU-AE` and used g
 
 Spanish tax IDs are written as NIFs. Set `tax_id.scheme: VAT` to write one as a VAT
 number.
+
+The supplier of a status is always the issuer of the invoice, and the line date of a
+non-payment is the date it was due. A payment also needs the due date of the invoice,
+optional on a collection, in a complement of the line:
+
+```json
+{ "$schema": "https://spfe.gobl.org/v1/status-dates", "due_date": "2026-12-20" }
+```
 
 ## With another Spanish addon
 
@@ -135,6 +157,14 @@ FacturaE:
 - `BT-215`, `BT-216`: the bank and the name of the debited account, until
   gobl#1052.
 
+### Not supported from Annex II
+
+- `ShipmentDate`, `ReceptionDate`: the dates when the goods or services, and the
+  invoice, were received.
+
+The customer and the key of a reason are not written, and neither is a due date, an
+indicator, or a rejection type on a message without that field.
+
 ### Import
 
 Importing does not validate the invoice, but declares the addon on it, so `Validate`
@@ -161,6 +191,14 @@ base is their sum, or on all lines, discounts, and charges when its base is the 
 without tax. When one fits nowhere, two go on the same line, or the totals do not
 match, the UBL totals are kept under the `bypass` tag.
 
+The supplier of a status message is the issuer of its invoices, and its sender and
+receiver are not read. A message about invoices of several issuers is refused, as a
+status has only one supplier.
+
+The answer to a query does not have the issuer name, the due date of a collection, or
+the description of a rejection. Its statuses are not valid until the supplier has a
+name.
+
 ## Development
 
 ```sh
@@ -172,15 +210,14 @@ Regenerate the expected files after intentional changes:
 
 ```sh
 go test . -run TestExamples -update
-go test ./ubl -run TestConvert -update
-go test ./ubl -run TestParse -update
+go test ./ubl -update
 ```
 
 ## Sources
 
 - [Ley 18/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-15818), art. 12
 - [Real Decreto 238/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7295)
-- [Orden HAC/1028/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587), Annex I
+- [Orden HAC/1028/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-20587), Annexes I and II
 - [AEAT: Factura electrónica (SPFE)](https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica.html), technical information
 - UNE-EN 16931-1:2026
 

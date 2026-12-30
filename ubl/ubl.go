@@ -29,18 +29,20 @@ const (
 	ProfileID = "urn:aeat:names:specification:schema:profile:B2B"
 )
 
-// Format defines the UBL import and export format for Spanish SPFE invoices.
+// Format defines the UBL import and export format for Spanish SPFE invoices
+// and status messages. A status message has no CustomizationID to detect it by,
+// so the format must be given to import it, and Import does not list it.
 var Format = goblubl.Format{
 	Key:             Key,
 	Name:            i18n.NewString("UBL Spain SPFE 1"),
 	Countries:       []l10n.Code{l10n.ES},
 	Import:          []schema.ID{schema.Lookup(bill.Invoice{})},
-	Export:          []schema.ID{schema.Lookup(bill.Invoice{})},
+	Export:          []schema.ID{schema.Lookup(bill.Invoice{}), schema.Lookup(bill.Status{})},
 	CustomizationID: CustomizationID,
 	ProfileID:       ProfileID,
 	Addons:          []cbc.Key{addon.V1},
-	ExportFuncs:     []goblubl.ExportFunc{exportInvoice},
-	ImportFuncs:     []goblubl.ImportFunc{importInvoice},
+	ExportFuncs:     []goblubl.ExportFunc{exportInvoice, exportStatus},
+	ImportFuncs:     []goblubl.ImportFunc{importInvoice, importStatus},
 }
 
 // FormatFaithful defines the UBL export format for faithful copies of Spanish

@@ -93,7 +93,7 @@ func TestAddonRegistration(t *testing.T) {
 	assert.NotEmpty(t, ad.Name)
 	assert.NotEmpty(t, ad.Description)
 	assert.NotEmpty(t, ad.Sources)
-	assert.Len(t, ad.Extensions, 6)
+	assert.Len(t, ad.Extensions, 9)
 	assert.Len(t, ad.Tags, 1)
 	assert.Len(t, ad.Scenarios, 1)
 }
@@ -126,6 +126,18 @@ func TestExtensionsDefinitions(t *testing.T) {
 		ExtKeyTaxType: {
 			schema: bill.ShortSchemaLineCharge,
 			codes:  []cbc.Code{"IEH", "IECE", "IEPI", "IEA", "IET", "IELC", "IEE", "IEC", "IEP", "IEDE", "IMPTAS", "RESTO"},
+		},
+		ExtKeyStatus: {
+			schema: bill.ShortSchemaStatusLine,
+			codes:  []cbc.Code{"PAYMENT", "REJECTION", "SETTLEMENT", "DEFAULT", "CANCELPAYMENT", "CANCELREJECTION", "CANCELSETTLEMENT", "CANCELDEFAULT"},
+		},
+		ExtKeyStatusIndicator: {
+			schema: bill.ShortSchemaStatusLine,
+			codes:  []cbc.Code{"CorrectedInvoice", "NegativeAmountInvoice", "FinancingArrangement"},
+		},
+		ExtKeyStatusRejection: {
+			schema: bill.ShortSchemaStatusLine,
+			codes:  []cbc.Code{"01", "02"},
 		},
 	}
 

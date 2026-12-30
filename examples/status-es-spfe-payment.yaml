@@ -1,0 +1,32 @@
+$schema: "https://gobl.org/draft-0/bill/status"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0101-7000-8000-000000000001"
+issue_date: "2026-12-15"
+series: "PAYMENTS-20261215"
+code: "0001"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+
+lines:
+  - ext:
+      es-spfe-status: "PAYMENT"
+    date: "2026-12-15"
+    doc:
+      series: "F2026"
+      code: "0001"
+      issue_date: "2026-11-15"
+    complements:
+      - $schema: "https://spfe.gobl.org/v1/status-dates"
+        due_date: "2026-12-20"
