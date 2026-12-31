@@ -1,0 +1,45 @@
+// Package ubl adds the Spanish SPFE UBL format on top of the gobl.ubl base
+// import and export, and registers it with gobl.ubl and the GOBL convert
+// register. Import it for its side effects:
+//
+//	import _ "github.com/invopop/gobl.es.spfe/ubl"
+package ubl
+
+import (
+	"github.com/invopop/gobl.es.spfe/addon"
+	goblubl "github.com/invopop/gobl.ubl"
+	"github.com/invopop/gobl/bill"
+	"github.com/invopop/gobl/cbc"
+	"github.com/invopop/gobl/i18n"
+	"github.com/invopop/gobl/l10n"
+	"github.com/invopop/gobl/schema"
+)
+
+// Key identifies the SPFE format.
+const Key cbc.Key = "ubl+es-spfe-v1"
+
+// SPFE specification and business process identifiers (BT-24, BT-23).
+const (
+	CustomizationID = "urn:cen.eu:en16931:2026#conformant#urn:aeat.es:spfe:1.0.0:extended"
+	// The AEAT refuses the value of Orden HAC/1028/2026, which has "ubl:" before
+	// "schema", and expects this one.
+	ProfileID = "urn:aeat:names:specification:schema:profile:B2B"
+)
+
+// Format defines the UBL import and export format for Spanish SPFE invoices.
+var Format = goblubl.Format{
+	Key:             Key,
+	Name:            i18n.NewString("UBL Spain SPFE 1"),
+	Countries:       []l10n.Code{l10n.ES},
+	Import:          []schema.ID{schema.Lookup(bill.Invoice{})},
+	Export:          []schema.ID{schema.Lookup(bill.Invoice{})},
+	CustomizationID: CustomizationID,
+	ProfileID:       ProfileID,
+	Addons:          []cbc.Key{addon.V1},
+	ExportFuncs:     []goblubl.ExportFunc{exportInvoice},
+	ImportFuncs:     []goblubl.ImportFunc{importInvoice},
+}
+
+func init() {
+	goblubl.RegisterFormats(Format)
+}

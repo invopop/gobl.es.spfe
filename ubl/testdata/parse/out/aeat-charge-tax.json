@@ -1,0 +1,209 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "4fbc8a2093242689a2eee8104ad649c71199835deab0b09f793d3b7d625841c3"
+		},
+		"links": [
+			{
+				"category": "verification",
+				"key": "verifactu-qr",
+				"title": "QR VERI*FACTU",
+				"url": "https://www2.agenciatributaria.gob.aeat/wlpl/TIKE-CONT/ValidarQR?fecha=16-12-2026\u0026numserie=PRE2026A00143\u0026nif=B12345674\u0026idioma=es\u0026importe=146.52"
+			}
+		]
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "PRE2026A00143",
+		"issue_date": "2026-12-16",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "EMPRESA DE PRUEBA EMISORA SL",
+			"tax_id": {
+				"country": "ES",
+				"code": "B12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B12345674"
+				}
+			],
+			"people": [
+				{
+					"name": {
+						"given": "EMPRESA DE PRUEBA EMISORA SL"
+					}
+				}
+			],
+			"addresses": [
+				{
+					"street": "C/ aaaa 230",
+					"locality": "ALPEDRETE",
+					"region": "MADRID",
+					"code": "28430",
+					"country": "ES"
+				}
+			],
+			"emails": [
+				{
+					"addr": "emisor@ya.com"
+				}
+			],
+			"telephones": [
+				{
+					"num": "900000000"
+				}
+			],
+			"registration": {
+				"other": "Datos de carácter mercantil o específica/sectoria"
+			}
+		},
+		"customer": {
+			"name": "EMPRESA DE PRUEBA RECEPTORA SL",
+			"tax_id": {
+				"country": "ES",
+				"code": "B87654323"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B87654323"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle aaaa 3",
+					"locality": "BOGARRA",
+					"region": "ALBACETE",
+					"code": "02130",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "44",
+				"item": {
+					"name": "Producto 1",
+					"description": "Producto 1",
+					"price": "2.80",
+					"unit": "item",
+					"ext": {
+						"untdid-unit": "EA"
+					}
+				},
+				"sum": "123.20",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "10.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "123.20"
+			}
+		],
+		"charges": [
+			{
+				"i": 1,
+				"reason": "Impuesto especial sobre hidrocarburos",
+				"base": "100.00",
+				"percent": "10.0%",
+				"amount": "10.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "10.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"ext": {
+					"es-spfe-charge-tax": "IEH"
+				}
+			}
+		],
+		"payment": {
+			"terms": {
+				"due_dates": [
+					{
+						"date": "2027-02-14",
+						"amount": "146.52",
+						"percent": "100%"
+					}
+				],
+				"notes": "Transferencia Bancaria"
+			},
+			"instructions": {
+				"key": "credit-transfer",
+				"credit_transfer": [
+					{
+						"iban": "ES9121000418450200051332"
+					}
+				],
+				"ext": {
+					"untdid-payment-means": "30"
+				}
+			}
+		},
+		"totals": {
+			"sum": "123.20",
+			"charge": "10.00",
+			"total": "133.20",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "133.20",
+								"percent": "10.0%",
+								"amount": "13.32"
+							}
+						],
+						"amount": "13.32"
+					}
+				],
+				"sum": "13.32"
+			},
+			"tax": "13.32",
+			"total_with_tax": "146.52",
+			"payable": "146.52"
+		},
+		"notes": [
+			{
+				"text": "fasdfasdf"
+			}
+		]
+	}
+}

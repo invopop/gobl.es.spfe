@@ -1,0 +1,58 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0022-7000-8000-000000000022"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "F2026"
+code: "0022"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Proveedor Ejemplo S.L."
+  addresses:
+    - street: "Calle Gran Vía, 1"
+      locality: "Madrid"
+      code: "28013"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Comercio Minorista S.L."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 20
+    item:
+      name: "Tazas de cerámica"
+      price: "12.50"
+    taxes:
+      - cat: "VAT"
+        rate: "general+eqs"
+  - quantity: 10
+    item:
+      name: "Botellas de aceite de oliva"
+      price: "8.00"
+    taxes:
+      - cat: "VAT"
+        rate: "reduced+eqs"
+
+payment:
+  instructions:
+    key: "credit-transfer"
+    credit_transfer:
+      - iban: "ES9121000418450200051332"
+        name: "Proveedor Ejemplo S.L."
+  terms:
+    notes: "Pago a 30 días"

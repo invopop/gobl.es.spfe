@@ -1,0 +1,159 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "86cddd5a2ee91fe5d950c406374b632d64405cb8ccf9d74ebb384383806575fd"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0196f8a0-0006-7000-8000-000000000006",
+		"type": "standard",
+		"series": "P2026",
+		"code": "0001",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Ana García López",
+			"tax_id": {
+				"country": "ES",
+				"code": "54387763P"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "54387763P"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Alcalá, 50",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28014",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "4",
+				"item": {
+					"name": "Asesoría jurídica",
+					"price": "150.00",
+					"unit": "h"
+				},
+				"sum": "600.00",
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"rate": "general",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					},
+					{
+						"cat": "IRPF",
+						"rate": "pro",
+						"percent": "15.0%",
+						"ext": {
+							"es-spfe-withholding": "01",
+							"untdid-tax-category": "O"
+						}
+					}
+				],
+				"total": "600.00"
+			}
+		],
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			}
+		},
+		"totals": {
+			"sum": "600.00",
+			"total": "600.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "600.00",
+								"percent": "21.0%",
+								"amount": "126.00"
+							}
+						],
+						"amount": "126.00"
+					},
+					{
+						"code": "IRPF",
+						"retained": true,
+						"rates": [
+							{
+								"ext": {
+									"es-spfe-withholding": "01",
+									"untdid-tax-category": "O"
+								},
+								"base": "600.00",
+								"percent": "15.0%",
+								"amount": "90.00"
+							}
+						],
+						"amount": "90.00"
+					}
+				],
+				"sum": "126.00",
+				"retained": "90.00"
+			},
+			"tax": "126.00",
+			"total_with_tax": "726.00",
+			"retained_tax": "90.00",
+			"payable": "636.00"
+		}
+	}
+}

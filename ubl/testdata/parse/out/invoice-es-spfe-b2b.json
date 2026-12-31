@@ -1,0 +1,173 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"dig": {
+			"alg": "sha256",
+			"val": "b7b5c3b4042273138b9b4d49c9a07a6a8744f4d5fb3e0bb7ba3441b02acc1e58"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "ES",
+		"$addons": [
+			"eu-en16931-v2017",
+			"es-spfe-v1"
+		],
+		"uuid": "0195ce71-dc9c-72c8-bf2c-9890a4a9f0a2",
+		"type": "standard",
+		"code": "F2026-0001",
+		"issue_date": "2026-11-15",
+		"currency": "EUR",
+		"tax": {
+			"rounding": "currency",
+			"ext": {
+				"untdid-document-type": "380"
+			}
+		},
+		"supplier": {
+			"name": "Proveedor Ejemplo S.L.",
+			"tax_id": {
+				"country": "ES",
+				"code": "B98602642"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "B98602642"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Calle Gran Vía, 1",
+					"locality": "Madrid",
+					"region": "Madrid",
+					"code": "28013",
+					"country": "ES"
+				}
+			]
+		},
+		"customer": {
+			"name": "Cliente Ejemplo S.A.",
+			"tax_id": {
+				"country": "ES",
+				"code": "A12345674"
+			},
+			"identities": [
+				{
+					"scope": "legal",
+					"code": "A12345674"
+				}
+			],
+			"addresses": [
+				{
+					"street": "Avinguda Diagonal, 100",
+					"locality": "Barcelona",
+					"region": "Barcelona",
+					"code": "08019",
+					"country": "ES"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "10",
+				"item": {
+					"name": "Servicios de consultoría",
+					"price": "100.00",
+					"unit": "h",
+					"ext": {
+						"untdid-unit": "HUR"
+					}
+				},
+				"sum": "1000.00",
+				"discounts": [
+					{
+						"reason": "Descuento por volumen",
+						"base": "1000.00",
+						"percent": "10%",
+						"amount": "100.00"
+					}
+				],
+				"charges": [
+					{
+						"reason": "Gastos de desplazamiento",
+						"amount": "25.00",
+						"ext": {
+							"es-spfe-charge-tax": "RESTO"
+						}
+					}
+				],
+				"taxes": [
+					{
+						"cat": "VAT",
+						"key": "standard",
+						"percent": "21.0%",
+						"ext": {
+							"es-spfe-regime": "01",
+							"untdid-tax-category": "S"
+						}
+					}
+				],
+				"total": "925.00"
+			}
+		],
+		"ordering": {
+			"code": "PO-2026-001"
+		},
+		"payment": {
+			"terms": {
+				"notes": "Pago a 30 días"
+			},
+			"instructions": {
+				"key": "credit-transfer",
+				"credit_transfer": [
+					{
+						"iban": "ES9121000418450200051332",
+						"name": "Proveedor Ejemplo S.L."
+					}
+				],
+				"ext": {
+					"untdid-payment-means": "30"
+				}
+			}
+		},
+		"totals": {
+			"sum": "925.00",
+			"total": "925.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "VAT",
+						"rates": [
+							{
+								"key": "standard",
+								"ext": {
+									"es-spfe-regime": "01",
+									"untdid-tax-category": "S"
+								},
+								"base": "925.00",
+								"percent": "21.0%",
+								"amount": "194.25"
+							}
+						],
+						"amount": "194.25"
+					}
+				],
+				"sum": "194.25"
+			},
+			"tax": "194.25",
+			"total_with_tax": "1119.25",
+			"payable": "1119.25"
+		},
+		"notes": [
+			{
+				"text": "Factura emitida conforme a la Ley 18/2022",
+				"ext": {
+					"untdid-text-subject": "AAI"
+				}
+			}
+		]
+	}
+}

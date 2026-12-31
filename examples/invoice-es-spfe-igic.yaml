@@ -1,0 +1,47 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-000e-7000-8000-00000000000e"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "IGIC2026"
+code: "0001"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "B98602642"
+  name: "Servicios Canarias S.L."
+  addresses:
+    - street: "Calle Triana, 15"
+      locality: "Las Palmas de Gran Canaria"
+      code: "35002"
+      region: "Las Palmas"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Canarias S.A."
+  addresses:
+    - street: "Avenida Mesa y López, 40"
+      locality: "Las Palmas de Gran Canaria"
+      code: "35007"
+      region: "Las Palmas"
+      country: "ES"
+
+lines:
+  - quantity: 4
+    item:
+      name: "Servicios de consultoría"
+      price: "100.00"
+      unit: "h"
+    taxes:
+      - cat: "IGIC"
+        rate: "general"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"

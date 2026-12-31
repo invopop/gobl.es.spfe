@@ -1,0 +1,67 @@
+$schema: "https://gobl.org/draft-0/bill/invoice"
+$regime: "ES"
+$addons:
+  - "es-spfe-v1"
+uuid: "0196f8a0-0012-7000-8000-000000000012"
+currency: "EUR"
+issue_date: "2026-11-15"
+series: "P2026"
+code: "0002"
+
+supplier:
+  tax_id:
+    country: "ES"
+    code: "54387763P"
+  name: "Ana García López"
+  addresses:
+    - street: "Calle Alcalá, 50"
+      locality: "Madrid"
+      code: "28014"
+      region: "Madrid"
+      country: "ES"
+
+customer:
+  tax_id:
+    country: "ES"
+    code: "A12345674"
+  name: "Cliente Ejemplo S.A."
+  addresses:
+    - street: "Avinguda Diagonal, 100"
+      locality: "Barcelona"
+      code: "08019"
+      region: "Barcelona"
+      country: "ES"
+
+lines:
+  - quantity: 4
+    item:
+      name: "Asesoría jurídica"
+      price: "150.00"
+      unit: "h"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+      - cat: "IRPF"
+        rate: "pro"
+  - quantity: 1
+    item:
+      name: "Informe pericial"
+      price: "200.00"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+      - cat: "IRPF"
+        rate: "pro"
+
+discounts:
+  - reason: "Descuento por pronto pago"
+    amount: "50.00"
+    taxes:
+      - cat: "VAT"
+        rate: "general"
+      - cat: "IRPF"
+        rate: "pro"
+
+payment:
+  terms:
+    notes: "Pago a 30 días"
